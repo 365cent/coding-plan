@@ -6,16 +6,9 @@ function jsonLd(data: unknown) {
   return { __html: JSON.stringify(data) }
 }
 
-function lowestRegularMonthlyPrice(plan: Plan): number | undefined {
-  const monthly = planComparableMonthlyPrice(plan)
-  if (monthly === undefined) return undefined
-  return Math.round(monthly)
-}
-
 const siteUrl = getSiteOrigin() ?? ""
 
 export function WebSiteJsonLd() {
-  const dateModified = new Date().toISOString().split("T")[0]
   const data = [
     {
       "@context": "https://schema.org",
@@ -39,21 +32,27 @@ export function WebSiteJsonLd() {
         "query-input": "required name=search_term_string",
       },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "国内 Coding Plan 性价比排行 2026",
-      ...(siteUrl ? { url: siteUrl } : {}),
-      datePublished: "2026-01-01",
-      dateModified,
-      inLanguage: "zh-CN",
-      author: {
-        "@type": "Organization",
-        name: "国内Coding Plan对比",
-        ...(siteUrl ? { url: siteUrl } : {}),
-      },
-    },
   ]
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
+}
+
+export function WebPageJsonLd() {
+  const dateModified = new Date().toISOString().split("T")[0]
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "国内 Coding Plan 性价比排行 2026",
+    ...(siteUrl ? { url: siteUrl } : {}),
+    datePublished: "2026-01-01",
+    dateModified,
+    inLanguage: "zh-CN",
+    author: {
+      "@type": "Organization",
+      name: "国内Coding Plan对比",
+      ...(siteUrl ? { url: siteUrl } : {}),
+    },
+  }
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
 }
@@ -107,7 +106,8 @@ export function ItemListJsonLd({ plans }: { plans: Plan[] }) {
     description: "2026年国内主流AI编程订阅套餐价格对比",
     numberOfItems: plans.length,
     itemListElement: plans.map((plan, idx) => {
-      const minPrice = lowestRegularMonthlyPrice(plan)
+      const rawMonthly = planComparableMonthlyPrice(plan)
+      const minPrice = rawMonthly !== undefined ? Math.round(rawMonthly) : undefined
       const models = plan.models.slice(0, 3).join("、")
       const desc = `${plan.company}的${plan.product}，支持${models}等模型，最低¥${minPrice ?? "—"}/月`
       return {
@@ -150,6 +150,25 @@ export function FAQPageJsonLd() {
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
+  }
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
+}
+
+export function PingPageJsonLd({ endpointCount }: { endpointCount: number }) {
+  const dateModified = new Date().toISOString().split("T")[0]
+  const pingUrl = siteUrl ? `${siteUrl}/ping` : undefined
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "AI Coding Plan API 测速",
+    ...(pingUrl ? { url: pingUrl } : {}),
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any",
+    inLanguage: "zh-CN",
+    dateModified,
+    isAccessibleForFree: true,
+    description: `浏览器端在线测试国内外 ${endpointCount} 个 AI Coding Plan 与大模型 API 接口延迟、抖动与连通率。`,
   }
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import {
   type Plan,
   basicRegularTier,
+  effectiveToolCount,
   lowestFirstMonthInPlan,
   planComparableMonthlyPrice,
   planMonthlyRequestEq,
@@ -11,6 +12,8 @@ import {
   tierComparableMonthly,
   tierMonthlyRequestEq,
 } from "@/lib/plans-data"
+import { sortPlansDefault } from "@/lib/plan-default-sort"
+import { PING_ENDPOINTS_BY_PLAN_ID } from "@/lib/ping-endpoints"
 import { faqItems } from "@/components/faq-section"
 import { SITE_ORIGIN } from "@/lib/site-origin"
 
@@ -21,11 +24,7 @@ export const AGENT_SKILLS_SCHEMA = "https://schemas.agentskills.io/discovery/0.2
 export const HTTP_MESSAGE_SIGNATURES_DIRECTORY_CONTENT_TYPE =
   "application/http-message-signatures-directory+json"
 
-export const HOMEPAGE_LINK_HEADER = [
-  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
-  '</.well-known/openapi.yaml>; rel="service-desc"; type="text/yaml"',
-  '</llms.txt>; rel="describedby"; type="text/plain"',
-].join(", ")
+const ORDERED_PLANS = sortPlansDefault(plans)
 
 export function corsHeaders(contentType: string, extra?: Record<string, string>): HeadersInit {
   return {
@@ -34,6 +33,7 @@ export function corsHeaders(contentType: string, extra?: Record<string, string>)
     "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
     "Access-Control-Allow-Headers": "*",
     "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+    "Netlify-CDN-Cache-Control": "public, durable, s-maxage=31536000, stale-while-revalidate=86400",
     ...extra,
   }
 }
@@ -61,15 +61,18 @@ export function serializePlanRecord(plan: Plan) {
     billingUnit: plan.billingUnit,
     officialUrl: plan.links.official,
     comparableMonthlyPriceCny: minMonthly ?? null,
+    quarterlyPriceCny: plan.quarterlyPrice ?? null,
+    yearlyPriceCny: plan.yearlyPrice ?? null,
     lowestFirstMonthPriceCny: firstMonth ?? null,
     basicTierName: basic?.name ?? null,
     estimatedMonthlyRequests: monthlyReqEq ?? null,
     requestsPerYuan: reqPerYuan !== undefined ? Math.round(reqPerYuan * 10) / 10 : null,
     models: plan.models,
     tools: plan.tools,
-    toolCount: Math.max(plan.toolCount, plan.tools.length),
+    toolCount: effectiveToolCount(plan),
     tags: plan.tags,
     notice: plan.notice ?? null,
+    apiEndpoints: PING_ENDPOINTS_BY_PLAN_ID.get(plan.id) ?? [],
     tiers: plan.tiers.map((t) => ({
       name: t.name,
       priceCny: t.price,
@@ -80,6 +83,7 @@ export function serializePlanRecord(plan: Plan) {
       limit5h: t.limit5h,
       limitWeek: t.limitWeek ?? null,
       limitMonth: t.limitMonth ?? null,
+      limitMonthTokens: t.limitMonthTokens ?? null,
       estimatedMonthlyRequests: tierMonthlyRequestEq(t) ?? null,
       discontinuedForNewSales: Boolean(t.discontinuedForNewSales),
       notes: t.notes ?? null,
@@ -97,14 +101,14 @@ export function buildPlansCatalogPayload() {
       apiUrl: `${SITE_ORIGIN}/api/plans.json`,
       pingUrl: `${SITE_ORIGIN}/ping`,
       updatedAt: date,
-      totalPlans: plans.length,
-      summary: `${SITE_NAME}（${SITE_ORIGIN}）收录 ${plans.length} 家国内外主流 AI Coding Plan（AI编程订阅套餐），覆盖月付/季付/年付价格、首月优惠、5小时/周/月配额、支持模型、兼容工具与每元等效请求数对比。更新于 ${date}。`,
+      totalPlans: ORDERED_PLANS.length,
+      summary: `${SITE_NAME}（${SITE_ORIGIN}）收录 ${ORDERED_PLANS.length} 家国内外主流 AI Coding Plan（AI编程订阅套餐），覆盖月付/季付/年付价格、首月优惠、5小时/周/月配额、支持模型、兼容工具、官方 API Base URL 与每元等效请求数对比。更新于 ${date}。`,
     },
     categories: categories.map((cat) => ({
       id: cat,
-      count: plans.filter((p) => p.category === cat).length,
+      count: ORDERED_PLANS.filter((p) => p.category === cat).length,
     })),
-    plans: plans.map(serializePlanRecord),
+    plans: ORDERED_PLANS.map(serializePlanRecord),
     faqs: faqItems,
   }
 }
@@ -126,8 +130,8 @@ export function renderRobotsTxt(): string {
 
 export function renderLlmsTxt(): string {
   const date = updatedAt()
-  const bigTech = plans.filter((p) => p.category === "国内大厂")
-  const others = plans.filter((p) => p.category === "其他")
+  const bigTech = ORDERED_PLANS.filter((p) => p.category === "国内大厂")
+  const others = ORDERED_PLANS.filter((p) => p.category === "其他")
 
   const formatLine = (p: Plan) => {
     const monthly = planComparableMonthlyPrice(p)
@@ -138,7 +142,7 @@ export function renderLlmsTxt(): string {
   }
 
   return `# ${SITE_NAME} — coding.mcppla.net
-> 国内主流 AI Coding Plan（AI编程订阅套餐）性价比横评与实时价格对比目录。覆盖阿里云百炼、字节火山方舟、腾讯云、智谱GLM、Kimi、MiniMax、百度千帆、京东云、小米MiMo、科大讯飞、天翼云、Unity团结引擎、Cursor、OpenCode 等 ${plans.length} 个平台，逐项对比月付/年付价格、首月优惠、可用模型、5小时/周/月配额与每元等效请求数。更新于 ${date}。
+> 国内主流 AI Coding Plan（AI编程订阅套餐）性价比横评与实时价格对比目录。覆盖阿里云百炼、字节火山方舟、腾讯云、智谱GLM、Kimi、MiniMax、阶跃星辰Step Plan、百度千帆、京东云、小米MiMo、科大讯飞、天翼云、Unity团结引擎、Cursor、OpenCode 等 ${plans.length} 个平台，逐项对比月付/年付价格、首月优惠、可用模型、5小时/周/月配额与每元等效请求数。更新于 ${date}。
 
 ## Site Overview
 - **Name**: ${SITE_NAME}
@@ -183,19 +187,25 @@ export function renderLlmsFullTxt(): string {
     "## Plans & Pricing Details",
   ]
 
-  for (const plan of plans) {
+  for (const plan of ORDERED_PLANS) {
     const minPrice = planComparableMonthlyPrice(plan)
     const reqPerYuan = planRequestsPerYuan(plan)
+    const endpoints = PING_ENDPOINTS_BY_PLAN_ID.get(plan.id) ?? []
     lines.push(
       "",
       `### ${plan.product} (${plan.company}) [id: ${plan.id}]`,
       `- **Category**: ${plan.category}`,
       `- **Billing Unit**: ${plan.billingUnit}`,
       `- **Official URL**: ${plan.links.official}`,
+      ...(endpoints.length
+        ? [`- **API Endpoints**: ${endpoints.map((ep) => `${ep.provider} (${ep.region}): ${ep.url}`).join("; ")}`]
+        : []),
       `- **Entry Regular Monthly Price**: ${minPrice !== undefined ? `¥${minPrice}/月` : "N/A"}`,
+      ...(plan.quarterlyPrice !== undefined ? [`- **Entry Quarterly Price**: ¥${plan.quarterlyPrice}/季`] : []),
+      ...(plan.yearlyPrice !== undefined ? [`- **Entry Yearly Price**: ¥${plan.yearlyPrice}/年`] : []),
       `- **Estimated Requests per CNY**: ${reqPerYuan !== undefined ? `${Math.round(reqPerYuan * 10) / 10} 次/元` : "N/A"}`,
       `- **Supported Models (${plan.models.length})**: ${plan.models.join(", ")}`,
-      `- **Supported Tools (${Math.max(plan.toolCount, plan.tools.length)})**: ${plan.tools.join(", ")}`,
+      `- **Supported Tools (${effectiveToolCount(plan)})**: ${plan.tools.join(", ")}`,
     )
     if (plan.notice) {
       lines.push(`- **Notice**: ${plan.notice}`)
@@ -231,7 +241,7 @@ export function renderLlmsFullTxt(): string {
 }
 
 export function renderApiCatalogJson(): string {
-  const openApiDesc = { href: `${SITE_ORIGIN}/.well-known/openapi.yaml`, type: "application/yaml" }
+  const openApiDesc = { href: `${SITE_ORIGIN}/.well-known/openapi.yaml`, type: "text/yaml" }
   const plansJsonStatus = { href: `${SITE_ORIGIN}/api/plans.json`, type: "application/json" }
   const llmsDoc = { href: `${SITE_ORIGIN}/llms.txt`, type: "text/plain" }
   const llmsFullDoc = { href: `${SITE_ORIGIN}/llms-full.txt`, type: "text/plain" }
@@ -258,7 +268,7 @@ export function renderOpenApiYaml(): string {
   return `openapi: 3.0.1
 info:
   title: ${SITE_NAME}
-  description: "国内主流 AI Coding Plan（AI编程订阅套餐）价格、模型、限额与性价比对比 JSON API。"
+  description: "国内主流 AI Coding Plan（AI编程订阅套餐）价格、模型、限额、官方 API Base URL 与性价比对比 JSON API。"
   version: "1.0.0"
 servers:
   - url: ${SITE_ORIGIN}
@@ -267,7 +277,7 @@ paths:
     get:
       operationId: getCodingPlansJson
       summary: "获取完整 AI Coding Plan 对比数据 JSON"
-      description: "返回收录的全部 AI 编程订阅套餐结构化数据，包含档位价格、首月优惠、配额、支持模型、工具与常见问题。"
+      description: "返回按首页默认性价比排序的全部 AI 编程订阅套餐结构化数据，包含档位价格、首月优惠、配额、官方 API Base URL、支持模型、工具与常见问题。"
       responses:
         "200":
           description: "AI Coding Plan 完整数据集"
@@ -289,6 +299,66 @@ paths:
                 $ref: "#/components/schemas/PlansCatalogResponse"
 components:
   schemas:
+    ApiEndpoint:
+      type: object
+      required: [provider, region, url]
+      properties:
+        provider: { type: string }
+        region: { type: string, enum: [domestic, international] }
+        url: { type: string, format: uri }
+    PlanTier:
+      type: object
+      required: [name, priceCny, period, comparableMonthlyCny, limit5h, discontinuedForNewSales]
+      properties:
+        name: { type: string }
+        priceCny: { type: number }
+        period: { type: string, enum: [月, 季, 年, 包] }
+        comparableMonthlyCny: { type: number }
+        firstMonthPriceCny: { type: number, nullable: true }
+        secondMonthPriceCny: { type: number, nullable: true }
+        limit5h: { type: string }
+        limitWeek: { type: string, nullable: true }
+        limitMonth: { type: string, nullable: true }
+        limitMonthTokens: { type: integer, nullable: true }
+        estimatedMonthlyRequests: { type: integer, nullable: true }
+        discontinuedForNewSales: { type: boolean }
+        notes: { type: string, nullable: true }
+    PlanRecord:
+      type: object
+      required: [id, company, product, category, billingUnit, officialUrl, models, tools, toolCount, tags, apiEndpoints, tiers]
+      properties:
+        id: { type: string }
+        company: { type: string }
+        product: { type: string }
+        category: { type: string, enum: [国内大厂, 其他] }
+        billingUnit: { type: string }
+        officialUrl: { type: string, format: uri }
+        comparableMonthlyPriceCny: { type: number, nullable: true }
+        quarterlyPriceCny: { type: number, nullable: true }
+        yearlyPriceCny: { type: number, nullable: true }
+        lowestFirstMonthPriceCny: { type: number, nullable: true }
+        basicTierName: { type: string, nullable: true }
+        estimatedMonthlyRequests: { type: integer, nullable: true }
+        requestsPerYuan: { type: number, nullable: true }
+        models:
+          type: array
+          items: { type: string }
+        tools:
+          type: array
+          items: { type: string }
+        toolCount: { type: integer }
+        tags:
+          type: array
+          items: { type: string }
+        notice: { type: string, nullable: true }
+        apiEndpoints:
+          type: array
+          items:
+            $ref: "#/components/schemas/ApiEndpoint"
+        tiers:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanTier"
     PlansCatalogResponse:
       type: object
       required: [site, categories, plans, faqs]
@@ -302,7 +372,7 @@ components:
         plans:
           type: array
           items:
-            type: object
+            $ref: "#/components/schemas/PlanRecord"
         faqs:
           type: array
           items:
@@ -315,7 +385,8 @@ export function renderAgentCardJson(): string {
   return `${JSON.stringify(
     {
       name: SITE_NAME,
-      description: `${SITE_NAME}（${SITE_ORIGIN}）收录 ${plans.length} 家国内外 AI Coding Plan（AI编程套餐）价格、配额、模型与工具对比数据，提供公开匿名 HTTP+JSON 接口供智能体检索与比价。`,
+      description: `${SITE_NAME}（${SITE_ORIGIN}）收录 ${plans.length} 家国内外 AI Coding Plan（AI编程套餐）价格、配额、官方 API Base URL、模型与工具对比数据，提供公开匿名 HTTP+JSON 接口供智能体检索与比价。`,
+      url: SITE_ORIGIN,
       version: `1.0.0+${date}`,
       documentationUrl: `${SITE_ORIGIN}/llms.txt`,
       iconUrl: `${SITE_ORIGIN}/favicon.svg`,
@@ -346,12 +417,12 @@ export function renderAgentCardJson(): string {
         {
           id: "coding-plans-catalog-json",
           name: "获取国内 AI Coding Plan 完整比价数据",
-          description: `返回 ${SITE_ORIGIN}/api/plans.json 结构化数据集（涵盖 ${plans.length} 家平台价格、首月优惠、配额、支持模型与每元请求数）。`,
-          tags: ["coding-plan", "pricing", "catalog", "json", "comparison"],
+          description: `返回 ${SITE_ORIGIN}/api/plans.json 结构化数据集（涵盖 ${plans.length} 家平台月/季/年价格、首月优惠、配额、官方 API Base URL、支持模型与每元请求数）。`,
+          tags: ["coding-plan", "pricing", "catalog", "json", "comparison", "api-endpoints"],
           examples: [
             `GET ${SITE_ORIGIN}/api/plans.json`,
             "国内哪家 AI Coding Plan 最划算？",
-            "对比阿里云百炼、火山方舟、智谱 GLM 与腾讯云的编程套餐价格",
+            "对比阿里云百炼、火山方舟、智谱 GLM、阶跃星辰 Step Plan 与腾讯云的编程套餐价格与 API 地址",
           ],
           inputModes: ["application/json", "text/plain"],
           outputModes: ["application/json"],
@@ -463,8 +534,8 @@ description: Query the 国内Coding Plan对比 (coding.mcppla.net) dataset via p
 
 ## When to use
 
-- A user asks which Chinese AI Coding Plan (阿里云百炼, 火山方舟, 腾讯云, 智谱 GLM, Kimi, MiniMax, 团结引擎, etc.) is most cost-effective
-- You need accurate monthly/annual prices, first-month promotions, 5h/weekly/monthly quotas, or supported models and IDE tools
+- A user asks which Chinese AI Coding Plan (阿里云百炼, 火山方舟, 腾讯云, 智谱 GLM, Kimi, MiniMax, 阶跃星辰 Step Plan, 团结引擎, etc.) is most cost-effective
+- You need accurate monthly/quarterly/annual prices, first-month promotions, 5h/weekly/monthly quotas, official API base URLs (\`apiEndpoints\`), or supported models and IDE tools
 
 ## Quick start
 

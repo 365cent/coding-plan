@@ -35,18 +35,18 @@ export function FaqSection({ items = faqItems }: { items?: FaqItem[] }) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="max-w-7xl mx-auto px-6 mt-10"
+      className="cv-section max-w-7xl mx-auto px-6 mt-10"
     >
       <h2 id="faq-heading" className="text-base font-semibold text-foreground mb-3 scroll-mt-24">
         常见问题
       </h2>
       <div className="divide-y divide-border rounded-xl border border-border bg-card">
         {items.map(({ q, a }) => (
-          <details key={q} className="p-4 group">
+          <details key={q} className="faq-details p-4 group">
             <summary className="cursor-pointer list-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
               <h3 className="text-sm font-medium text-foreground inline group-hover:text-primary transition-colors">{q}</h3>
             </summary>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed animate-in fade-in slide-in-from-top-1">{a}</p>
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>
           </details>
         ))}
       </div>

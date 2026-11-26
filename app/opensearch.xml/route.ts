@@ -14,6 +14,10 @@ export function GET() {
 </OpenSearchDescription>
 `
   return new Response(xml, {
-    headers: { "Content-Type": "application/opensearchdescription+xml; charset=utf-8" },
+    headers: {
+      "Content-Type": "application/opensearchdescription+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+      "Netlify-CDN-Cache-Control": "public, durable, s-maxage=31536000, stale-while-revalidate=86400",
+    },
   })
 }

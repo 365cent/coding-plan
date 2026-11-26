@@ -1,24 +1,27 @@
 import {
   type Plan,
+  effectiveToolCount,
   lowestPaidRegularTier,
   planComparableMonthlyPrice,
-  planMonthlyRequestEq,
   planRequestsPerYuan,
   purchasableRegularTiers,
   tierComparableMonthly,
 } from "./plans-data"
 
+export { effectiveToolCount }
+
 export const DEFAULT_TABLE_LEADER_IDS = ["aliyun-token", "ark-agent", "tencent"] as const
 
-type PlanMetrics = {
+export type PlanMetrics = {
   price: number
   free: boolean
+  /** 性价比主指标：每元月等效调用次数（有官方可折算配额时） */
   requestsPerYuan: number | undefined
+  /** 性价比兜底指标：无配额数据时按模型/工具丰富度估算 */
   fallbackPerYuan: number
-  monthlyRequestEq: number
 }
 
-function defaultLeaderRank(planId: string): number {
+export function defaultLeaderRank(planId: string): number {
   const idx = DEFAULT_TABLE_LEADER_IDS.indexOf(planId as (typeof DEFAULT_TABLE_LEADER_IDS)[number])
   return idx === -1 ? DEFAULT_TABLE_LEADER_IDS.length : idx
 }
@@ -30,11 +33,7 @@ function isFreeSubscription(plan: Plan): boolean {
   return prices.length > 0 && Math.max(...prices) === 0
 }
 
-function effectiveToolCount(plan: Plan): number {
-  return Math.max(plan.toolCount, plan.tools.length)
-}
-
-function computeMetrics(plan: Plan): PlanMetrics {
+export function computePlanMetrics(plan: Plan): PlanMetrics {
   const price = planComparableMonthlyPrice(plan) ?? Infinity
   const basic = lowestPaidRegularTier(plan)
   const valuePrice = basic ? tierComparableMonthly(basic) : price
@@ -46,11 +45,11 @@ function computeMetrics(plan: Plan): PlanMetrics {
       valuePrice > 0 && Number.isFinite(valuePrice)
         ? (plan.models.length * 10 + effectiveToolCount(plan) * 5) / valuePrice
         : 0,
-    monthlyRequestEq: planMonthlyRequestEq(plan) ?? 0,
   }
 }
 
-function compareValue(ma: PlanMetrics, mb: PlanMetrics): number {
+/** 性价比对比：有官方可折算配额的平台一律排在仅能按模型/工具数估算的平台之前 */
+export function comparePlanValue(ma: PlanMetrics, mb: PlanMetrics): number {
   if (ma.requestsPerYuan !== undefined || mb.requestsPerYuan !== undefined) {
     if (ma.requestsPerYuan === undefined) return 1
     if (mb.requestsPerYuan === undefined) return -1
@@ -59,14 +58,14 @@ function compareValue(ma: PlanMetrics, mb: PlanMetrics): number {
   return mb.fallbackPerYuan - ma.fallbackPerYuan
 }
 
-function compareFreeLast(ma: PlanMetrics, mb: PlanMetrics): number {
+export function compareFreeLast(ma: PlanMetrics, mb: PlanMetrics): number {
   if (ma.free === mb.free) return 0
   return ma.free ? 1 : -1
 }
 
 /** 首页默认排序：置顶平台 → 付费优先 → 性价比 → plans-data 原始顺序 */
 export function sortPlansDefault(plans: Plan[]): Plan[] {
-  const metrics = new Map(plans.map((p) => [p.id, computeMetrics(p)]))
+  const metrics = new Map(plans.map((p) => [p.id, computePlanMetrics(p)]))
   const originalIndex = new Map(plans.map((p, idx) => [p.id, idx]))
 
   return [...plans].sort((a, b) => {
@@ -76,7 +75,7 @@ export function sortPlansDefault(plans: Plan[]): Plan[] {
     const mb = metrics.get(b.id)!
     const freeCmp = compareFreeLast(ma, mb)
     if (freeCmp !== 0) return freeCmp
-    const valueCmp = compareValue(ma, mb)
+    const valueCmp = comparePlanValue(ma, mb)
     if (valueCmp !== 0) return valueCmp
     return (originalIndex.get(a.id) ?? 0) - (originalIndex.get(b.id) ?? 0)
   })

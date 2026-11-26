@@ -70,15 +70,24 @@ export function purchasableRegularTiers(plan: Plan): Tier[] {
   return active.length ? active : regular
 }
 
-/** 全套餐（含新人专享）中最低首月价；不停售档才计入 */
-export function lowestFirstMonthInPlan(plan: Plan): number | undefined {
-  let best: number | undefined
+/** 全套餐（含新人专享）中最低首月价对应档位；不停售档才计入 */
+export function lowestFirstMonthTier(plan: Plan): Tier | undefined {
+  let best: Tier | undefined
   for (const t of plan.tiers) {
     if (t.discontinuedForNewSales) continue
-    if (t.firstMonthPrice === undefined) continue
-    if (best === undefined || t.firstMonthPrice < best) best = t.firstMonthPrice
+    if (t.firstMonthPrice === undefined || !Number.isFinite(t.firstMonthPrice)) continue
+    if (best === undefined || t.firstMonthPrice < best.firstMonthPrice!) best = t
   }
   return best
+}
+
+/** 全套餐（含新人专享）中最低首月价；不停售档才计入 */
+export function lowestFirstMonthInPlan(plan: Plan): number | undefined {
+  return lowestFirstMonthTier(plan)?.firstMonthPrice
+}
+
+export function effectiveToolCount(plan: Plan): number {
+  return Math.max(plan.toolCount, plan.tools.length)
 }
 
 /** 用于排序、入门价等：按量包按标价比较；月季年按折算月价 */
@@ -287,7 +296,7 @@ export const plans: Plan[] = [
       affiliate:
         "https://www.aliyun.com/benefit/scene/tokenplan?source=5176.29345612&userCode=y44p2mtf",
     },
-    logo: { src: "/logos/qwen.png", alt: "通义千问" },
+    logo: { src: "/logos/qwen.svg", alt: "通义千问" },
     notice:
       "Qwen4-Max 首发上线 Token Plan，个人版月 Credits 额度最高提升约 78%，新客首购部分档位低至 5 折（Qwen4-Max 尝鲜限时 2 折以订购页为准）；邀新最高 1000 元代金券。2026 年 9 月 22 日起个人版取消周限额、Credits 按月重置。22:00–08:00 Night Plan 等限时优惠以控制台为准。个人版与团队版可同时持有。",
     models: [
@@ -413,8 +422,10 @@ export const plans: Plan[] = [
       affiliate: "https://www.volcengine.com/activity/codingplan?utm_campaign=CG&utm_content=CG&utm_medium=CakeGrowth&utm_source=OWO&utm_term=CG&utm=cg&cgv=p3kqx4gnol",
     },
     logo: { src: "/logos/volcengine.png", alt: "火山引擎" },
+    quarterlyPrice: 116.4,
+    yearlyPrice: 456,
     notice:
-      "Lite/Pro 首两个月 2.5 折普惠活动已于 2026 年 11 月 8 日结束，新购、续费、升配按刊例价 ¥40/¥200/月；已购订单权益不变。邀请裂变等叠加优惠以订购页为准；部分模型限时抵扣系数活动仍以控制台为准。",
+      "Lite/Pro 首两个月 2.5 折普惠活动已于 2026 年 11 月 8 日结束，新购、续费、升配按连续包月刊例价 ¥40/¥200/月，已购订单权益不变。连续包季 9.7 折 ¥116.40/¥582（刊例 ¥120/¥600）、连续包年 9.5 折 ¥456/¥2,280（刊例 ¥480/¥2,400）。邀请裂变等叠加优惠以订购页为准；部分模型限时抵扣系数活动仍以控制台为准。",
     models: [
       "Auto",
       "Doubao Seed 2.0",
@@ -438,7 +449,7 @@ export const plans: Plan[] = [
         limit5hCount: 1200,
         limitWeekCount: 9000,
         limitMonthCount: 18000,
-        notes: "满足个人开发者轻量化需求；邀请码 RZ3TQMRE",
+        notes: "连续包月 ¥40/月；连续包季 ¥116.40/季（刊例 ¥120）；连续包年 ¥456/年（刊例 ¥480）；满足个人开发者轻量化需求；邀请码 RZ3TQMRE",
       },
       {
         name: "Pro",
@@ -450,7 +461,7 @@ export const plans: Plan[] = [
         limit5hCount: 6000,
         limitWeekCount: 45000,
         limitMonthCount: 90000,
-        notes: "5倍于 Lite 套餐用量；邀请码 RZ3TQMRE",
+        notes: "连续包月 ¥200/月；连续包季 ¥582/季（刊例 ¥600）；连续包年 ¥2,280/年（刊例 ¥2,400）；5倍于 Lite 套餐用量；邀请码 RZ3TQMRE",
       },
     ],
     billingUnit: "API请求",
@@ -468,8 +479,10 @@ export const plans: Plan[] = [
       affiliate: "https://www.volcengine.com/activity/agentplan?utm_campaign=CG&utm_content=CG&utm_medium=CakeGrowth&utm_source=OWO&utm_term=CG&utm=cg&cgv=ogewxv7kp2",
     },
     logo: { src: "/logos/volcengine.png", alt: "火山引擎" },
+    quarterlyPrice: 59.8,
+    yearlyPrice: 419.8,
     notice:
-      "2026年6月8日至2027年3月31日，Small/Medium 新购、续费、升配享首两个月 2.5 折（¥9.9/¥49.9），第三个月起恢复刊例价（¥40/¥200）；每账号最多两个月特惠，资格在新购、续费、升配间共享，使用后不因升档或退订等重新获得，名额有限。2026年11月9日至12日，Small/Medium 连续包年享 5 折（¥240/¥1200/年），新购、续费、升配可参与；历史未订 Small/Medium 的新用户经好友邀请首单包年可再 9.5 折（¥228/¥1140/年）；Large、Max 不参与包年活动。",
+      "2026年6月8日至2027年3月31日，Small/Medium 新购、续费、升配享连续包月首两个月 2.5 折（¥9.9/¥49.9），第三个月起恢复刊例价（¥40/¥200）；连续包季 4.9 折 ¥59.80/¥299.80（刊例 ¥120/¥600）、连续包年 8.7 折 ¥419.80/¥2,099.80（刊例 ¥480/¥2,400）。每账号最多两个月月付特惠，资格在新购、续费、升配间共享，使用后不因升档或退订等重新获得，名额有限。",
     models: [
       "Doubao Seed 2.0 Mini",
       "Doubao Seed 2.0 Lite",
@@ -503,7 +516,7 @@ export const plans: Plan[] = [
         limit5hCount: 2000,
         limitWeekCount: 7000,
         limitMonthCount: 20000,
-        notes: "首两月 ¥9.9（刊例 ¥40/月）；连续包年刊例 ¥480/年；体验版本，仅供测试；不支持视频生成；视觉日额度 10,000 AFP（仅图片）；建议 1 个项目",
+        notes: "首两月 ¥9.9（刊例 ¥40/月）；连续包季 ¥59.80/季（4.9折）、包年 ¥419.80/年（8.7折）；体验版本，仅供测试；不支持视频生成；视觉日额度 10,000 AFP（仅图片）；建议 1 个项目",
       },
       {
         name: "Medium",
@@ -517,7 +530,7 @@ export const plans: Plan[] = [
         limit5hCount: 10000,
         limitWeekCount: 35000,
         limitMonthCount: 100000,
-        notes: "首两月 ¥49.9（刊例 ¥200/月）；连续包年刊例 ¥2,400/年；赠送 ArkClaw 轻量版；5× Small 用量；支持 Kimi K3 及视频生成；豆包搜索 500 次/月；视觉日额度 50,000 AFP；建议 1–2 个项目",
+        notes: "首两月 ¥49.9（刊例 ¥200/月）；连续包季 ¥299.80/季（4.9折）、包年 ¥2,099.80/年（8.7折）；赠送 ArkClaw 轻量版；5× Small 用量；支持 Kimi K3 及视频生成；豆包搜索 500 次/月；视觉日额度 50,000 AFP；建议 1–2 个项目",
       },
       {
         name: "Large",
@@ -634,10 +647,10 @@ export const plans: Plan[] = [
       affiliate:
         "https://www.bigmodel.cn/invite?icode=Rb3Rtu6x3MJBF5gs2N%2BB2gZ3c5owLmCCcMQXWcJRS8E%3D",
     },
-    logo: { src: "/logos/bigmodel.png", alt: "智谱AI" },
+    logo: { src: "/logos/bigmodel.svg", alt: "智谱AI" },
     notice:
-      "官方公告（2026-07-30）：GLM Coding Plan 已更新为按 Token 消耗的积分制；新个人版 Lite/Pro/Max 为 ¥118/538/1,078/月。现有套餐权益不受影响，周末全天按非高峰规则抵扣。V1 用户到期前可按历史 V2 价 ¥49/149/469/月续订或升级（包季 9 折、包年 8 折，入口预计 8 月中旬开放）；团队套餐到期后可订阅新版。详情：https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision",
-    models: ["GLM 5.3", "GLM 5.3 Flash"],
+      "限时活动（2026-11-24 至 2026-12-24）：调用 GLM-5.3-Flash（含视觉理解 MCP）按原抵扣系数 50% 结算（Input 2.3→1.15、Cached 0.56→0.28、Output 8→4），可用额度翻倍（个人版与团队版均适用）。官方公告（2026-07-30）：GLM Coding Plan 已更新为按 Token 消耗的积分制；新个人版 Lite/Pro/Max 为 ¥118/538/1,078/月。现有套餐权益不受影响，周末全天按非高峰规则抵扣。V1 用户到期前可按历史 V2 价 ¥49/149/469/月续订或升级（包季 9 折、包年 8 折）；团队套餐到期后可订阅新版。详情：https://docs.bigmodel.cn/cn/coding-plan/overview",
+    models: ["GLM 5.4", "GLM 5.3", "GLM 5.3 Flash"],
     tiers: [
       {
         name: "Lite",
@@ -648,7 +661,7 @@ export const plans: Plan[] = [
         limitMonth: "40,000 积分",
         limitMonthTokens: 1_200_000_000,
         notes:
-          "适合小型 Repo 轻量级迭代；逐步开放最新旗舰模型及功能；支持 ZCode、Claude Code 等 20+ 编程工具。以 GLM-5.3-Flash、96% 缓存命中率估算，约 150–300M Token/周（高峰至非高峰）。",
+          "适合小型 Repo 轻量级迭代；逐步开放最新旗舰模型及功能；支持 ZCode、Claude Code 等 20+ 编程工具。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 150–300M Token/周（11/24–12/24 活动翻倍约 300–600M/周）。",
       },
       {
         name: "Pro",
@@ -659,7 +672,7 @@ export const plans: Plan[] = [
         limitMonth: "240,000 积分",
         limitMonthTokens: 7_204_000_000,
         notes:
-          "适合中型 Repo 日常开发；6 倍 Lite 用量额度，含 Lite 全部权益；优先体验最新旗舰模型及功能，覆盖多款精选 MCP 工具，生成速度更快。以 GLM-5.3-Flash、96% 缓存命中率估算，约 900M–1.8B Token/周（高峰至非高峰）。",
+          "适合中型 Repo 日常开发；6 倍 Lite 用量额度，含 Lite 全部权益；优先体验最新旗舰模型及功能，覆盖多款精选 MCP 工具，生成速度更快。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 900M–1.8B Token/周（11/24–12/24 活动翻倍约 1.8B–3.6B/周）。",
       },
       {
         name: "Max",
@@ -670,7 +683,7 @@ export const plans: Plan[] = [
         limitMonth: "560,000 积分",
         limitMonthTokens: 16_808_000_000,
         notes:
-          "适合高阶用户中大型 Repo 深度开发；14 倍 Lite 用量额度，含 Pro 全部权益；首发接入最新旗舰模型及功能，高峰期专属资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，约 2.1–4.2B Token/周（高峰至非高峰）。",
+          "适合高阶用户中大型 Repo 深度开发；14 倍 Lite 用量额度，含 Pro 全部权益；首发接入最新旗舰模型及功能，高峰期专属资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 2.1–4.2B Token/周（11/24–12/24 活动翻倍约 4.2B–8.4B/周）。",
       },
       {
         name: "标准席位",
@@ -681,7 +694,7 @@ export const plans: Plan[] = [
         limitMonth: "264,000 积分",
         limitMonthTokens: 7_924_000_000,
         notes:
-          "适合中型 Repo 日常开发；2 席起购，年付 9 折，低至 ¥538.2/月。支持组织席位与权限统一管理、团队用量与研发效能看板、超额按量付费及预算控制、指定固定 IP 地址访问、集中式账单与发票管理；数据默认不用于模型训练。以 GLM-5.3-Flash、96% 缓存命中率估算，约 990M–2.0B Token/周（高峰至非高峰）。",
+          "适合中型 Repo 日常开发；2 席起购，年付 9 折，低至 ¥538.2/月。支持组织席位与权限统一管理、团队用量与研发效能看板、超额按量付费及预算控制、指定固定 IP 地址访问、集中式账单与发票管理；数据默认不用于模型训练。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 990M–2.0B Token/周（11/24–12/24 活动翻倍约 1.98B–3.96B/周）。",
       },
       {
         name: "高级席位",
@@ -692,13 +705,13 @@ export const plans: Plan[] = [
         limitMonth: "620,000 积分",
         limitMonthTokens: 18_608_000_000,
         notes:
-          "适合中大型 Repo 深度开发；2 席起购，年付 9 折，低至 ¥1,078.2/月。含标准席位全部权益；首发接入最新旗舰模型及功能，高峰期专属资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，约 2.3–4.7B Token/周（高峰至非高峰）。",
+          "适合中大型 Repo 深度开发；2 席起购，年付 9 折，低至 ¥1,078.2/月。含标准席位全部权益；首发接入最新旗舰模型及功能，高峰期专属资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 2.3–4.7B Token/周（11/24–12/24 活动翻倍约 4.65B–9.30B/周）。",
       },
     ],
     billingUnit: "积分制",
     tools: ["ZCode", "Claude Code", "Kilo Code", "OpenClaw", "OpenCode", "TRAE", "CodeBuddy"],
     toolCount: 20,
-    tags: ["GLM-5.3", "每周积分", "团队席位"],
+    tags: ["GLM-5.4", "Flash 限时翻倍", "每周积分", "团队席位"],
   },
   {
     id: "zai-glm",
@@ -710,7 +723,9 @@ export const plans: Plan[] = [
       affiliate: "https://z.ai/subscribe?ic=HA42AYOTXT",
     },
     logo: { src: "/logos/zai.svg", alt: "Z.ai" },
-    models: ["GLM 5.3", "GLM 5.3 Flash"],
+    notice:
+      "限时活动（2026-11-24 至 2026-12-24）：调用 GLM-5.3-Flash（含视觉理解 MCP）按原抵扣系数 50% 结算（Input 2.3→1.15、Cached 0.56→0.28、Output 8→4），可用额度翻倍。非高峰时段享 5 折积分消耗（高峰为周一至周五 14:00–18:00 UTC+8）。详情：https://docs.z.ai/devpack/overview",
+    models: ["GLM 5.4", "GLM 5.3", "GLM 5.3 Flash"],
     tiers: [
       {
         name: "Lite",
@@ -721,7 +736,7 @@ export const plans: Plan[] = [
         limitMonth: "40,000 积分",
         limitMonthTokens: 1_200_000_000,
         notes:
-          "$18/月；适合小型 Repo 轻量级迭代，逐步开放最新旗舰模型及功能；支持 ZCode、Claude Code 等 20+ Agent 工具。以 GLM-5.3-Flash、96% 缓存命中率估算，约 150–300M Token/周（高峰至非高峰）。",
+          "$18/月；适合小型 Repo 轻量级迭代，逐步开放最新旗舰模型及功能；支持 ZCode、Claude Code 等 20+ Agent 工具。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 150–300M Token/周（11/24–12/24 活动翻倍约 300–600M/周）。",
       },
       {
         name: "Pro",
@@ -732,7 +747,7 @@ export const plans: Plan[] = [
         limitMonth: "240,000 积分",
         limitMonthTokens: 7_204_000_000,
         notes:
-          "$80/月；6 倍 Lite 用量，含 Lite 全部权益；适合中型 Repo 日常开发，含 Vision、Web Search、Web Reader、Zread 等 MCP 工具。以 GLM-5.3-Flash、96% 缓存命中率估算，约 900M–1.8B Token/周（高峰至非高峰）。",
+          "$80/月；6 倍 Lite 用量，含 Lite 全部权益；适合中型 Repo 日常开发，含 Vision、Web Search、Web Reader、Zread 等 MCP 工具。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 900M–1.8B Token/周（11/24–12/24 活动翻倍约 1.8B–3.6B/周）。",
       },
       {
         name: "Max",
@@ -743,7 +758,7 @@ export const plans: Plan[] = [
         limitMonth: "560,000 积分",
         limitMonthTokens: 16_808_000_000,
         notes:
-          "$168/月；14 倍 Lite 用量，含 Pro 全部权益；适合中大型 Repo 深度开发，首发接入最新旗舰模型及功能，高峰期资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，约 2.1–4.2B Token/周（高峰至非高峰）。",
+          "$168/月；14 倍 Lite 用量，含 Pro 全部权益；适合中大型 Repo 深度开发，首发接入最新旗舰模型及功能，高峰期资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 2.1–4.2B Token/周（11/24–12/24 活动翻倍约 4.2B–8.4B/周）。",
       },
       {
         name: "Standard Seat",
@@ -754,7 +769,7 @@ export const plans: Plan[] = [
         limitMonth: "264,000 积分",
         limitMonthTokens: 7_924_000_000,
         notes:
-          "$88/席/月；年付 9 折低至 $79.2/月（约 ¥530.6）。含席位与权限管理、团队分析看板、灵活用量计费、集中账单与发票及默认数据隐私。以 GLM-5.3-Flash、96% 缓存命中率估算，约 990M–2.0B Token/周（高峰至非高峰）。",
+          "$88/席/月；年付 9 折低至 $79.2/月（约 ¥530.6）。含席位与权限管理、团队分析看板、灵活用量计费、集中账单与发票及默认数据隐私。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 990M–2.0B Token/周（11/24–12/24 活动翻倍约 1.98B–3.96B/周）。",
       },
       {
         name: "Premium Seat",
@@ -765,13 +780,13 @@ export const plans: Plan[] = [
         limitMonth: "620,000 积分",
         limitMonthTokens: 18_608_000_000,
         notes:
-          "$188/席/月；年付 9 折低至 $169.2/月（约 ¥1133.6）。含 Standard Seat 全部权益，并优先接入新模型与功能、高峰期资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，约 2.3–4.7B Token/周（高峰至非高峰）。",
+          "$188/席/月；年付 9 折低至 $169.2/月（约 ¥1133.6）。含 Standard Seat 全部权益，并优先接入新模型与功能、高峰期资源优先保障。以 GLM-5.3-Flash、96% 缓存命中率估算，常规约 2.3–4.7B Token/周（11/24–12/24 活动翻倍约 4.65B–9.30B/周）。",
       },
     ],
     billingUnit: "积分制",
     tools: ["ZCode", "Claude Code", "Kilo Code", "OpenClaw", "OpenCode", "TRAE", "CodeBuddy"],
     toolCount: 20,
-    tags: ["GLM-5.3", "每周积分", "团队席位"],
+    tags: ["GLM-5.4", "Flash 限时翻倍", "每周积分", "团队席位"],
   },
   {
     id: "kimi",
@@ -935,7 +950,7 @@ export const plans: Plan[] = [
       official: "https://platform.xiaomimimo.com/token-plan",
       affiliate: "https://platform.xiaomimimo.com?ref=SRTY5N",
     },
-    logo: { src: "/logos/xiaomi.png", alt: "小米" },
+    logo: { src: "/logos/xiaomi.svg", alt: "小米" },
     notice:
       "mimo-v2.5 / mimo-v2.5-pro 将于北京时间 2026-10-21 10:00 正式下线，届时模型名称将失效，请及时迁移至 MiMo V2.6 Pro 或 MiMo V2.6 Flash。",
     models: [
@@ -997,7 +1012,7 @@ export const plans: Plan[] = [
     links: {
       official: "https://www.minimax.cn/m-plan",
     },
-    logo: { src: "/logos/minimax.png", alt: "MiniMax" },
+    logo: { src: "/logos/minimax.svg", alt: "MiniMax" },
     notice:
       "M Plan 套餐额度按 API 目录价扣减（1,000 积分 = ¥7）；非视频受 5 小时与周窗口双限制，H3 仅周窗口。Go / Explore / Build 窗口上限为 1× / 3× / 12×（相对 Go）。站内各窗口「积分」为目录价折算参考：沿用 Token Plan 文本窗口口径（升级 M Plan 不变），按 FAQ 示例输入 ¥2.10/百万 tokens≈300 积分/百万 tokens 换算，多模态/输出/缓存实际扣减以控制台为准。另售积分包与订阅额度无关。订阅 Key 与按量 Key 独立。",
     models: [
@@ -1062,6 +1077,97 @@ export const plans: Plan[] = [
     ],
     toolCount: 7,
     tags: ["M3.1", "H3", "5h+周窗口"],
+  },
+  {
+    id: "step-plan",
+    company: "阶跃星辰",
+    product: "Step Plan",
+    category: "其他",
+    links: {
+      official: "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+    },
+    logo: { src: "/logos/stepfun.svg", alt: "阶跃星辰" },
+    quarterlyPrice: 269,
+    yearlyPrice: 936,
+    notice:
+      "2026 年 11 月 20 日（北京时间）起调整在售档位：Mini（400M / ¥49）停止新购，Max 由 40,000M / ¥699 调整为 20,000M / ¥399；11-20 前已订 Mini 或旧 Max 订阅期内价格与额度不变，自动续费按原价，到期后 15×24 小时内可回购原档。1 元 = 1,000,000 Credit，按月发放不结转；Step Plan 通道下 Step 5 Preview 缓存命中输入保持 ¥0.35/M，工作日高峰（09:00–12:00、14:00–18:00）按低谷 2 倍扣减。加油包（30 天有效）：小油包 ¥49 / 400M、大油包 ¥99 / 1,600M。公告：https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+    models: [
+      "Step 5 Preview",
+      "Step 3.7 Flash",
+      "Step 3.5 Flash",
+      "Step 3.5 Flash 2603",
+      "Step Router V1",
+      "StepAudio 2.5 Realtime",
+      "StepAudio 2.5 Chat",
+      "StepAudio 2.5 TTS",
+      "StepAudio 2.5 ASR",
+    ],
+    tiers: [
+      {
+        name: "Mini",
+        price: 49,
+        period: "月",
+        limit5h: "-",
+        limitMonth: "400M 积分",
+        limitMonthTokens: 374_000_000,
+        discontinuedForNewSales: true,
+        notes:
+          "2026-11-20 起停止新购；季付 ¥129、年付 ¥456；老用户订阅期内原价保留，自动续费及到期 15×24h 内回购仍适用",
+      },
+      {
+        name: "Plus",
+        price: 99,
+        period: "月",
+        limit5h: "-",
+        limitMonth: "1,600M 积分",
+        limitMonthTokens: 1_497_000_000,
+        notes:
+          "月付 ¥99 / 季付 ¥269 / 年付 ¥936；1,600M Credit/月（按 Step 5 Preview 低谷 1×、缓存 ¥0.35/M 及 95% 命中、98:2 读写比估算约 1.50B Token/月，高峰 2× 扣减折半）",
+      },
+      {
+        name: "Pro",
+        price: 199,
+        period: "月",
+        limit5h: "-",
+        limitMonth: "8,000M 积分",
+        limitMonthTokens: 7_485_000_000,
+        notes:
+          "月付 ¥199 / 季付 ¥539 / 年付 ¥1,860；8,000M Credit/月（5× Plus 额度，按 Step 5 Preview 低谷 1× 估算约 7.49B Token/月）",
+      },
+      {
+        name: "Max",
+        price: 399,
+        period: "月",
+        limit5h: "-",
+        limitMonth: "20,000M 积分",
+        limitMonthTokens: 18_712_000_000,
+        notes:
+          "月付 ¥399 / 季付 ¥1,129 / 年付 ¥4,266；20,000M Credit/月（2026-11-20 前已购旧 Max 保留 40,000M / ¥699）",
+      },
+    ],
+    billingUnit: "积分制",
+    tools: [
+      "Step Code",
+      "Claude Code",
+      "Codex CLI",
+      "OpenClaw",
+      "OpenCode",
+      "Cursor",
+      "Cline",
+      "Roo Code",
+      "Kilo Code",
+      "Zed",
+      "Goose",
+      "Hermes Agent",
+      "Cherry Studio",
+      "DeepSeek Harness",
+      "WorkBuddy",
+      "Pi",
+      "Oh My Pi",
+      "CodeGPT",
+    ],
+    toolCount: 18,
+    tags: ["Step 5", "峰谷计费", "含季/年付"],
   },
   {
     id: "infini",
@@ -1454,7 +1560,7 @@ export const plans: Plan[] = [
     product: "AI Coding Plan",
     category: "其他",
     links: { official: "https://code.mthreads.com" },
-    logo: { src: "/logos/moorethreads.png", alt: "摩尔线程" },
+    logo: { src: "/logos/moorethreads.svg", alt: "摩尔线程" },
     models: ["GLM 4.7"],
     tiers: [
       {
@@ -1605,7 +1711,7 @@ export const plans: Plan[] = [
       official: "https://opencode.ai/go",
       affiliate: "https://opencode.ai/go?ref=KZCWENKJQ4",
     },
-    logo: { src: "/logos/opencode.png", alt: "OpenCode" },
+    logo: { src: "/logos/opencode.svg", alt: "OpenCode" },
     notice:
       "三档 Go $10 / Go Plus $40 / Go Teams $20/人；模型独立美元上限（5h 20% · 周 50% · 月 100%）；达限可用免费模型或 Extra Usage；Go/Plus 仅单人 Personal；Teams 每成员独立额度。",
     models: [
@@ -1701,7 +1807,7 @@ export const plans: Plan[] = [
       official: "https://open-design.ai/pricing/",
       affiliate: "https://open-design.ai/cloud/r/GjWDyDgKNvyW",
     },
-    logo: { src: "/logos/opendesign.png", alt: "OpenDesign" },
+    logo: { src: "/logos/opendesign.svg", alt: "OpenDesign" },
     yearlyPrice: 563,
     models: [
       "DeepSeek V4.1 Flash",
@@ -1944,7 +2050,7 @@ export const plans: Plan[] = [
     links: {
       official: "https://cursor.com/cn/pricing",
     },
-    logo: { src: "/logos/cursor.png", alt: "Cursor" },
+    logo: { src: "/logos/cursor.svg", alt: "Cursor" },
     notice:
       "新购为 The X Subscription。自有模型（Grok/Composer）单一周额度池，与 Grok 应用/Bot 共享、每周重置；第三方不在任何档位含额，Premium 起按 API 刊例价从预付额度扣费，Plus/Free 不可用。旧档：Hobby→Free、Start→Plus、Pro→Premium、Pro+→Super、Ultra→Ultra、Teams Standard→Teams Premium 席位。老套餐仍可续费。https://cursor.com/docs/models-and-pricing",
     models: [

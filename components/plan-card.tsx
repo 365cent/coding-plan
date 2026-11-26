@@ -5,11 +5,12 @@ import {
   type Plan,
   type Tier,
   basicRegularTier,
+  effectiveToolCount,
+  lowestFirstMonthTier,
   purchasableRegularTiers,
   tierComparableMonthly,
 } from "@/lib/plans-data"
 import { ShoppingCart } from "lucide-react"
-import Image from "next/image"
 
 function formatMoney(value: number) {
   if (!Number.isFinite(value)) return "—"
@@ -75,20 +76,8 @@ export const PlanCard = memo(function PlanCard({ plan }: { plan: Plan }) {
     return Math.min(min, p)
   }, undefined)
 
-  /** 最低首月价及对应档位周期（仅统计明确配置了 firstMonthPrice 的未停售档） */
-  const lowestFirstMonthTier = (() => {
-    let best: { price: number; period: Tier["period"] } | undefined
-    for (const t of plan.tiers) {
-      if (t.discontinuedForNewSales) continue
-      if (t.firstMonthPrice === undefined) continue
-      if (!Number.isFinite(t.firstMonthPrice)) continue
-      if (best === undefined || t.firstMonthPrice < best.price) {
-        best = { price: t.firstMonthPrice, period: t.period }
-      }
-    }
-    return best
-  })()
-  const lowestFirst = lowestFirstMonthTier?.price
+  const firstMonthTier = lowestFirstMonthTier(plan)
+  const lowestFirst = firstMonthTier?.firstMonthPrice
 
   const ctaPriceSuffix = (period: Tier["period"]) => {
     if (period === "包") return "/包"
@@ -119,13 +108,14 @@ export const PlanCard = memo(function PlanCard({ plan }: { plan: Plan }) {
                 className="shrink-0 mt-0.5"
                 aria-label={`${plan.company} 购买/访问`}
               >
-                <Image
+                <img
                   src={plan.logo.src}
                   alt={plan.logo.alt}
                   width={36}
                   height={36}
-                  className="h-9 w-9 rounded-lg bg-secondary/70 border border-border object-contain"
+                  decoding="async"
                   loading="lazy"
+                  className="h-9 w-9 rounded-lg bg-secondary/70 border border-border object-contain"
                 />
               </a>
             )}
@@ -301,7 +291,7 @@ export const PlanCard = memo(function PlanCard({ plan }: { plan: Plan }) {
       {/* Tools */}
       <div className="px-5 pb-5 h-[88px] overflow-y-auto">
         <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-2">
-          适配工具 ({plan.toolCount}+)
+          适配工具 ({effectiveToolCount(plan)}+)
         </p>
         <p className="text-xs text-muted-foreground leading-relaxed max-h-[44px] overflow-hidden">
           {plan.tools.join(" / ")}
@@ -315,17 +305,17 @@ export const PlanCard = memo(function PlanCard({ plan }: { plan: Plan }) {
       </div>
 
       {/* Order CTA (always present) */}
-      <div className="px-5 pb-5 -mt-2 mt-auto">
+      <div className="px-5 pb-5 mt-auto">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold flex flex-wrap items-baseline gap-x-0">
-            {lowestFirstMonthTier ? (
-              lowestFirstMonthTier.price === 0 ? (
+            {firstMonthTier && lowestFirst !== undefined ? (
+              lowestFirst === 0 ? (
                 <span className="text-foreground">首月免费</span>
               ) : (
                 <>
                   <span className="text-foreground">首月 </span>
-                  <span className="text-primary">¥{formatMoney(lowestFirstMonthTier.price)}</span>
-                  <span className="text-foreground">{ctaPriceSuffix(lowestFirstMonthTier.period)}</span>
+                  <span className="text-primary">¥{formatMoney(lowestFirst)}</span>
+                  <span className="text-foreground">{ctaPriceSuffix(firstMonthTier.period)}</span>
                 </>
               )
             ) : Number.isFinite(lowestPrice) ? (

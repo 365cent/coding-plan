@@ -42,6 +42,8 @@ function summarizePlan(plan: Plan): JsonObject {
     category: plan.category,
     billingUnit: plan.billingUnit,
     comparableMonthlyPriceCny: planComparableMonthlyPrice(plan) ?? null,
+    quarterlyPriceCny: plan.quarterlyPrice ?? null,
+    yearlyPriceCny: plan.yearlyPrice ?? null,
     lowestFirstMonthPriceCny: lowestFirstMonthInPlan(plan) ?? null,
     requestsPerYuan: reqPerYuan !== undefined ? Math.round(reqPerYuan * 10) / 10 : null,
     models: plan.models,
@@ -72,7 +74,7 @@ export function initWebMcp(
     {
       name: "search_coding_plans",
       description:
-        "Search and filter AI Coding Plans by provider, product name, model (e.g. GLM, Qwen, DeepSeek, Kimi, MiniMax), or IDE tool (e.g. Claude Code, Cursor, Cline).",
+        "Search and filter AI Coding Plans by provider, product name, model (e.g. GLM, Qwen, DeepSeek, Kimi, MiniMax, Step), or IDE tool (e.g. Claude Code, Cursor, Cline).",
       inputSchema: {
         type: "object",
         properties: {
@@ -110,7 +112,8 @@ export function initWebMcp(
             p.company.toLowerCase().includes(q) ||
             p.product.toLowerCase().includes(q) ||
             p.models.some((m) => modelMatchesQuery(m, query)) ||
-            p.tools.some((t) => t.toLowerCase().includes(q))
+            p.tools.some((t) => t.toLowerCase().includes(q)) ||
+            p.tags.some((t) => t.toLowerCase().includes(q))
           )
         })
 
@@ -156,7 +159,7 @@ export function initWebMcp(
     {
       name: "get_plan_details",
       description:
-        "Look up a single AI Coding Plan by its id slug (e.g. aliyun-token, ark-agent, ark, tencent, glm, kimi, minimax, tuanjie-codely).",
+        "Look up a single AI Coding Plan by its id slug (e.g. aliyun-token, ark-agent, ark, tencent, glm, kimi, minimax, step-plan, tuanjie-codely).",
       inputSchema: {
         type: "object",
         properties: {

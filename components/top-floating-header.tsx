@@ -46,6 +46,7 @@ export function TopFloatingHeader() {
           <a
             href="https://office.mcppla.net/"
             target="_blank"
+            rel="noopener noreferrer"
             className={`${navItemBase} ${navItemInactive}`}
           >
             办公AI工具

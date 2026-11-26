@@ -3,15 +3,21 @@
 import {
   type Plan,
   basicRegularTier,
+  effectiveToolCount,
   lowestFirstMonthInPlan,
   tierComparableMonthly,
 } from "@/lib/plans-data"
-import { ExternalLink } from "lucide-react"
-import Image from "next/image"
 
 export function ComparisonTable({ plans }: { plans: Plan[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-border bg-card">
+      <svg aria-hidden="true" className="hidden">
+        <symbol id="ic-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </symbol>
+      </svg>
       <table className="w-full text-left text-sm">
         <caption className="sr-only">AI Coding Plan 套餐对比表</caption>
         <thead>
@@ -85,14 +91,14 @@ export function ComparisonTable({ plans }: { plans: Plan[] }) {
                 <th scope="row" className="px-4 py-3 sticky left-0 bg-card z-10 text-left font-normal">
                   <div className="min-w-[140px] flex items-start gap-2">
                     {plan.logo && (
-                      <Image
+                      <img
                         src={plan.logo.src}
                         alt={plan.logo.alt}
                         width={20}
                         height={20}
+                        decoding="async"
+                        loading={i < 6 ? "eager" : "lazy"}
                         className="h-5 w-5 rounded bg-secondary/50 object-contain shrink-0 mt-0.5"
-                        loading={i === 0 ? "eager" : "lazy"}
-                        priority={i === 0}
                       />
                     )}
                     <div>
@@ -103,22 +109,22 @@ export function ComparisonTable({ plans }: { plans: Plan[] }) {
                         className="text-sm font-medium text-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
                       >
                         {plan.company}
-                        <ExternalLink className="h-3 w-3 opacity-50" />
+                        <svg className="h-3 w-3 opacity-50" aria-hidden="true">
+                          <use href="#ic-ext" />
+                        </svg>
                       </a>
                       <p className="text-[11px] text-muted-foreground">{plan.product}</p>
                     </div>
                   </div>
                 </th>
                 <td className="px-4 py-3 whitespace-nowrap">
-                  <>
-                    <span className="font-semibold text-foreground">
-                      {"¥"}{standardMonthlyPrice ?? "-"}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {baseTier?.period === "包" ? "/包" : "/月"}
-                      {baseTier?.period === "季" ? "(季付)" : baseTier?.period === "年" ? "(年付)" : ""}
-                    </span>
-                  </>
+                  <span className="font-semibold text-foreground">
+                    {"¥"}{standardMonthlyPrice ?? "-"}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {baseTier?.period === "包" ? "/包" : "/月"}
+                    {baseTier?.period === "季" ? "(季付)" : baseTier?.period === "年" ? "(年付)" : ""}
+                  </span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">
                   {minFirstMonth !== undefined ? (
@@ -151,7 +157,7 @@ export function ComparisonTable({ plans }: { plans: Plan[] }) {
                   {plan.models.length}
                 </td>
                 <td className="px-4 py-3 text-center text-sm text-foreground">
-                  {Math.max(plan.toolCount, plan.tools.length)}+
+                  {effectiveToolCount(plan)}+
                 </td>
                 <td className="px-4 py-3 text-center text-sm text-foreground">
                   {regularTiers.length}
