@@ -3,7 +3,8 @@ import Script from "next/script"
 import "./globals.css"
 import { WebSiteJsonLd } from "@/components/json-ld"
 import { plans } from "@/lib/plans-data"
-import { SITE_ORIGIN, getMetadataBase } from "@/lib/site-origin"
+import { AgentSearchEndpointTemplate, AgentSearchInstructions } from "@/lib/agent-search"
+import { SiteOrigin, getMetadataBase } from "@/lib/site-origin"
 import { TopFloatingHeader } from "@/components/top-floating-header"
 import { SiteFooter } from "@/components/site-footer"
 
@@ -100,30 +101,34 @@ export default function RootLayout({
         <link
           rel="alternate"
           type="text/plain"
-          href={`${SITE_ORIGIN}/llms.txt`}
+          href={`${SiteOrigin}/llms.txt`}
           title="llms.txt"
         />
         <link
           rel="alternate"
           type="application/json"
-          href={`${SITE_ORIGIN}/api/plans.json`}
+          href={`${SiteOrigin}/api/plans.json`}
           title="国内Coding Plan对比 JSON"
         />
         <link
           rel="api-catalog"
-          href={`${SITE_ORIGIN}/.well-known/api-catalog`}
+          href={`${SiteOrigin}/.well-known/api-catalog`}
           type="application/linkset+json"
         />
         <link
           rel="agent-card"
-          href={`${SITE_ORIGIN}/.well-known/agent-card.json`}
+          href={`${SiteOrigin}/.well-known/agent-card.json`}
           type="application/json"
         />
         <link
           rel="service-desc"
-          href={`${SITE_ORIGIN}/.well-known/openapi.yaml`}
+          href={`${SiteOrigin}/.well-known/openapi.yaml`}
           type="text/yaml"
         />
+        <meta name="agent:instructions" content={AgentSearchInstructions} />
+        <meta name="agent:endpoint" content={AgentSearchEndpointTemplate} />
+        <meta name="agent:method" content="GET" />
+        <meta name="agent:documentation" content={`${SiteOrigin}/llms.txt`} />
         <WebSiteJsonLd />
       </head>
       <body className="font-sans antialiased">

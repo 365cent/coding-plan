@@ -6,12 +6,12 @@ function firstNonEmpty(...values: Array<string | undefined>) {
   return undefined
 }
 
-export const SITE_ORIGIN = "https://coding.mcppla.net"
+export const SiteOrigin = "https://coding.mcppla.net"
 
 export function getSiteOrigin(): string {
   const explicit = firstNonEmpty(process.env.NEXT_PUBLIC_SITE_URL)
   if (explicit) return explicit.replace(/\/+$/, "")
-  return SITE_ORIGIN
+  return SiteOrigin
 }
 
 export function getMetadataBase(): URL | undefined {

@@ -1,4 +1,5 @@
 const HOMEPAGE_LINK_HEADER = [
+  '</.well-known/search>; rel="search"; type="text/markdown"',
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
   '</.well-known/agent-card.json>; rel="agent-card"; type="application/json"',
   '</.well-known/openapi.yaml>; rel="service-desc"; type="text/yaml"',
@@ -55,6 +56,14 @@ const nextConfig = {
         headers: [
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
+          { key: "Access-Control-Allow-Headers", value: "*" },
+        ],
+      },
+      {
+        source: "/.well-known/search",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Access-Control-Allow-Methods", value: "GET, HEAD, POST, OPTIONS" },
           { key: "Access-Control-Allow-Headers", value: "*" },
         ],
       },

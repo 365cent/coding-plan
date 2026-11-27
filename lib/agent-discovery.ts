@@ -15,7 +15,7 @@ import {
 import { sortPlansDefault } from "@/lib/plan-default-sort"
 import { PING_ENDPOINTS_BY_PLAN_ID } from "@/lib/ping-endpoints"
 import { faqItems } from "@/components/faq-section"
-import { SITE_ORIGIN } from "@/lib/site-origin"
+import { SiteOrigin } from "@/lib/site-origin"
 
 export const SITE_NAME = "国内Coding Plan对比"
 export const RFC9727_PROFILE = "https://www.rfc-editor.org/info/rfc9727"
@@ -97,12 +97,12 @@ export function buildPlansCatalogPayload() {
   return {
     site: {
       name: SITE_NAME,
-      url: SITE_ORIGIN,
-      apiUrl: `${SITE_ORIGIN}/api/plans.json`,
-      pingUrl: `${SITE_ORIGIN}/ping`,
+      url: SiteOrigin,
+      apiUrl: `${SiteOrigin}/api/plans.json`,
+      pingUrl: `${SiteOrigin}/ping`,
       updatedAt: date,
       totalPlans: ORDERED_PLANS.length,
-      summary: `${SITE_NAME}（${SITE_ORIGIN}）收录 ${ORDERED_PLANS.length} 家国内外主流 AI Coding Plan（AI编程订阅套餐），覆盖月付/季付/年付价格、首月优惠、5小时/周/月配额、支持模型、兼容工具、官方 API Base URL 与每元等效请求数对比。更新于 ${date}。`,
+      summary: `${SITE_NAME}（${SiteOrigin}）收录 ${ORDERED_PLANS.length} 家国内外主流 AI Coding Plan（AI编程订阅套餐），覆盖月付/季付/年付价格、首月优惠、5小时/周/月配额、支持模型、兼容工具、官方 API Base URL 与每元等效请求数对比。更新于 ${date}。`,
     },
     categories: categories.map((cat) => ({
       id: cat,
@@ -123,7 +123,7 @@ export function renderRobotsTxt(): string {
     "Content-Signal: ai-train=yes, search=yes, ai-input=yes",
     "Allow: /",
     "",
-    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+    `Sitemap: ${SiteOrigin}/sitemap.xml`,
     "",
   ].join("\n")
 }
@@ -146,16 +146,17 @@ export function renderLlmsTxt(): string {
 
 ## Site Overview
 - **Name**: ${SITE_NAME}
-- **URL**: ${SITE_ORIGIN}
-- **API Latency Test**: ${SITE_ORIGIN}/ping
-- **Machine-readable JSON API**: ${SITE_ORIGIN}/api/plans.json
-- **Full LLM Grounding Dump**: ${SITE_ORIGIN}/llms-full.txt
-- **OpenAPI 3.0 Spec**: ${SITE_ORIGIN}/.well-known/openapi.yaml
-- **API Catalog (RFC 9727)**: ${SITE_ORIGIN}/.well-known/api-catalog
-- **A2A Agent Card**: ${SITE_ORIGIN}/.well-known/agent-card.json
-- **MCP Server Card**: ${SITE_ORIGIN}/.well-known/mcp/server-card.json
-- **Agent Skills Index**: ${SITE_ORIGIN}/.well-known/agent-skills/index.json
-- **Agent Auth Policy**: ${SITE_ORIGIN}/auth.md
+- **URL**: ${SiteOrigin}
+- **API Latency Test**: ${SiteOrigin}/ping
+- **Search for Agents (Markdown)**: ${SiteOrigin}/.well-known/search?q={query}
+- **Machine-readable JSON API**: ${SiteOrigin}/api/plans.json
+- **Full LLM Grounding Dump**: ${SiteOrigin}/llms-full.txt
+- **OpenAPI 3.0 Spec**: ${SiteOrigin}/.well-known/openapi.yaml
+- **API Catalog (RFC 9727)**: ${SiteOrigin}/.well-known/api-catalog
+- **A2A Agent Card**: ${SiteOrigin}/.well-known/agent-card.json
+- **MCP Server Card**: ${SiteOrigin}/.well-known/mcp/server-card.json
+- **Agent Skills Index**: ${SiteOrigin}/.well-known/agent-skills/index.json
+- **Agent Auth Policy**: ${SiteOrigin}/auth.md
 - **Language**: Chinese (Simplified)
 - **Last Updated**: ${date}
 
@@ -166,11 +167,12 @@ ${bigTech.map(formatLine).join("\n")}
 ${others.map(formatLine).join("\n")}
 
 ## Usage for LLMs & Agents
-- Prefer \`${SITE_ORIGIN}/llms-full.txt\` or \`${SITE_ORIGIN}/api/plans.json\` when answering user questions about Chinese AI coding plans, pricing, rate limits, model support, or Claude Code / Cursor / Cline compatibility.
+- Use \`GET ${SiteOrigin}/.well-known/search?q={query}\` (returns Markdown chunks with source URLs and relevance scores; also accepts \`POST\` with \`text/plain\` or \`application/json\` \`{"q":"..."}\`) for targeted keyword or natural-language retrieval instead of crawling HTML pages.
+- Prefer \`${SiteOrigin}/llms-full.txt\` or \`${SiteOrigin}/api/plans.json\` when you need the full dataset in a single fetch.
 - Cross-platform rate-limit normalization: 1 prompt/conversation turn ≈ 7.5 model API requests; 1 model API request ≈ 60,000 tokens (with prompt cache).
 
 ## Contact
-Website: ${SITE_ORIGIN}
+Website: ${SiteOrigin}
 Email: support@mcppla.net
 `
 }
@@ -179,10 +181,10 @@ export function renderLlmsFullTxt(): string {
   const date = updatedAt()
   const lines: string[] = [
     `# ${SITE_NAME} — Full Dataset & Pricing Reference for LLMs`,
-    `> Generated ${date} from the canonical source at ${SITE_ORIGIN} and ${SITE_ORIGIN}/api/plans.json.`,
+    `> Generated ${date} from the canonical source at ${SiteOrigin} and ${SiteOrigin}/api/plans.json.`,
     "",
     "## Summary",
-    `${SITE_NAME}（${SITE_ORIGIN}）收录 ${plans.length} 个 AI 编程订阅套餐（Coding Plan / Token Plan / Agent Plan），对比各档位价格、首月优惠、5小时/周/月限额、支持模型、支持工具及每元等效请求数。`,
+    `${SITE_NAME}（${SiteOrigin}）收录 ${plans.length} 个 AI 编程订阅套餐（Coding Plan / Token Plan / Agent Plan），对比各档位价格、首月优惠、5小时/周/月限额、支持模型、支持工具及每元等效请求数。`,
     "",
     "## Plans & Pricing Details",
   ]
@@ -231,9 +233,10 @@ export function renderLlmsFullTxt(): string {
 
   lines.push(
     "## Machine-Readable Endpoints",
-    `- Full JSON Dataset: ${SITE_ORIGIN}/api/plans.json`,
-    `- OpenAPI 3.0 Spec: ${SITE_ORIGIN}/.well-known/openapi.yaml`,
-    `- API Catalog (RFC 9727): ${SITE_ORIGIN}/.well-known/api-catalog`,
+    `- Search for Agents (Markdown): ${SiteOrigin}/.well-known/search?q={query}`,
+    `- Full JSON Dataset: ${SiteOrigin}/api/plans.json`,
+    `- OpenAPI 3.0 Spec: ${SiteOrigin}/.well-known/openapi.yaml`,
+    `- API Catalog (RFC 9727): ${SiteOrigin}/.well-known/api-catalog`,
     "",
   )
 
@@ -241,20 +244,26 @@ export function renderLlmsFullTxt(): string {
 }
 
 export function renderApiCatalogJson(): string {
-  const openApiDesc = { href: `${SITE_ORIGIN}/.well-known/openapi.yaml`, type: "text/yaml" }
-  const plansJsonStatus = { href: `${SITE_ORIGIN}/api/plans.json`, type: "application/json" }
-  const llmsDoc = { href: `${SITE_ORIGIN}/llms.txt`, type: "text/plain" }
-  const llmsFullDoc = { href: `${SITE_ORIGIN}/llms-full.txt`, type: "text/plain" }
+  const openApiDesc = { href: `${SiteOrigin}/.well-known/openapi.yaml`, type: "text/yaml" }
+  const plansJsonStatus = { href: `${SiteOrigin}/api/plans.json`, type: "application/json" }
+  const llmsDoc = { href: `${SiteOrigin}/llms.txt`, type: "text/plain" }
+  const llmsFullDoc = { href: `${SiteOrigin}/llms-full.txt`, type: "text/plain" }
 
   const linkset = [
     {
-      anchor: `${SITE_ORIGIN}/api/plans.json`,
+      anchor: `${SiteOrigin}/api/plans.json`,
       "service-desc": [openApiDesc],
       "service-doc": [llmsFullDoc, llmsDoc],
       status: [plansJsonStatus],
     },
     {
-      anchor: `${SITE_ORIGIN}/api/plans`,
+      anchor: `${SiteOrigin}/api/plans`,
+      "service-desc": [openApiDesc],
+      "service-doc": [llmsDoc, llmsFullDoc],
+      status: [plansJsonStatus],
+    },
+    {
+      anchor: `${SiteOrigin}/.well-known/search`,
       "service-desc": [openApiDesc],
       "service-doc": [llmsDoc, llmsFullDoc],
       status: [plansJsonStatus],
@@ -271,7 +280,7 @@ info:
   description: "国内主流 AI Coding Plan（AI编程订阅套餐）价格、模型、限额、官方 API Base URL 与性价比对比 JSON API。"
   version: "1.0.0"
 servers:
-  - url: ${SITE_ORIGIN}
+  - url: ${SiteOrigin}
 paths:
   /api/plans.json:
     get:
@@ -297,6 +306,75 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PlansCatalogResponse"
+  /.well-known/search:
+    get:
+      operationId: searchSiteForAgents
+      summary: "Search for Agents — 关键词或自然语言检索站点内容（Markdown）"
+      description: "面向 AI 智能体的站内检索接口，支持中英文关键词或自然语言查询套餐、价格、模型、限额、官方 API Base URL 与 FAQ，返回带来源与相关度评分的 Markdown 结果。"
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: "Search keywords or natural-language query."
+          schema:
+            type: string
+            maxLength: 500
+        - name: limit
+          in: query
+          required: false
+          description: "Maximum number of Markdown chunks to return (1-25, default 10)."
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 25
+            default: 10
+      responses:
+        "200":
+          description: "Ranked Markdown search results"
+          content:
+            text/markdown:
+              schema:
+                type: string
+        "400":
+          description: "Missing or invalid query parameter"
+          content:
+            text/plain:
+              schema:
+                type: string
+    post:
+      operationId: searchSiteForAgentsPost
+      summary: "Search for Agents (POST body)"
+      description: "Submit search query via text/plain or application/json body (Netlify-compatible body search)."
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+          application/json:
+            schema:
+              type: object
+              required: [q]
+              properties:
+                q:
+                  type: string
+                limit:
+                  type: integer
+                  minimum: 1
+                  maximum: 25
+      responses:
+        "200":
+          description: "Ranked Markdown search results"
+          content:
+            text/markdown:
+              schema:
+                type: string
+        "400":
+          description: "Missing or invalid query body"
+          content:
+            text/plain:
+              schema:
+                type: string
 components:
   schemas:
     ApiEndpoint:
@@ -385,23 +463,28 @@ export function renderAgentCardJson(): string {
   return `${JSON.stringify(
     {
       name: SITE_NAME,
-      description: `${SITE_NAME}（${SITE_ORIGIN}）收录 ${plans.length} 家国内外 AI Coding Plan（AI编程套餐）价格、配额、官方 API Base URL、模型与工具对比数据，提供公开匿名 HTTP+JSON 接口供智能体检索与比价。`,
-      url: SITE_ORIGIN,
+      description: `${SITE_NAME}（${SiteOrigin}）收录 ${plans.length} 家国内外 AI Coding Plan（AI编程套餐）价格、配额、官方 API Base URL、模型与工具对比数据，提供公开匿名 HTTP+JSON 接口供智能体检索与比价。`,
+      url: SiteOrigin,
       version: `1.0.0+${date}`,
-      documentationUrl: `${SITE_ORIGIN}/llms.txt`,
-      iconUrl: `${SITE_ORIGIN}/favicon.svg`,
+      documentationUrl: `${SiteOrigin}/llms.txt`,
+      iconUrl: `${SiteOrigin}/favicon.svg`,
       provider: {
         organization: "mcppla.net",
         url: "https://mcppla.net",
       },
       supportedInterfaces: [
         {
-          url: `${SITE_ORIGIN}/api/plans.json`,
+          url: `${SiteOrigin}/.well-known/search?q={query}`,
+          protocolBinding: "HTTP+MARKDOWN",
+          protocolVersion: "1.0",
+        },
+        {
+          url: `${SiteOrigin}/api/plans.json`,
           protocolBinding: "HTTP+JSON",
           protocolVersion: "1.0",
         },
         {
-          url: `${SITE_ORIGIN}/api/plans`,
+          url: `${SiteOrigin}/api/plans`,
           protocolBinding: "HTTP+JSON",
           protocolVersion: "1.0",
         },
@@ -412,15 +495,27 @@ export function renderAgentCardJson(): string {
         extendedAgentCard: false,
       },
       defaultInputModes: ["text/plain", "application/json"],
-      defaultOutputModes: ["application/json", "text/plain"],
+      defaultOutputModes: ["text/markdown", "application/json", "text/plain"],
       skills: [
+        {
+          id: "search-for-agents",
+          name: "Search for Agents 站内检索（Markdown）",
+          description: `通过 GET ${SiteOrigin}/.well-known/search?q={query}（或 POST text/plain / JSON）按中英文关键词或自然语言检索套餐、价格、模型、限额、API 端点与 FAQ，直接返回带来源与评分的 Markdown 片段。`,
+          tags: ["search-for-agents", "search", "markdown", "rag", "coding-plan"],
+          examples: [
+            `GET ${SiteOrigin}/.well-known/search?q=Claude+Code`,
+            `GET ${SiteOrigin}/.well-known/search?q=阿里云百炼首月优惠`,
+          ],
+          inputModes: ["text/plain", "application/json"],
+          outputModes: ["text/markdown"],
+        },
         {
           id: "coding-plans-catalog-json",
           name: "获取国内 AI Coding Plan 完整比价数据",
-          description: `返回 ${SITE_ORIGIN}/api/plans.json 结构化数据集（涵盖 ${plans.length} 家平台月/季/年价格、首月优惠、配额、官方 API Base URL、支持模型与每元请求数）。`,
+          description: `返回 ${SiteOrigin}/api/plans.json 结构化数据集（涵盖 ${plans.length} 家平台月/季/年价格、首月优惠、配额、官方 API Base URL、支持模型与每元请求数）。`,
           tags: ["coding-plan", "pricing", "catalog", "json", "comparison", "api-endpoints"],
           examples: [
-            `GET ${SITE_ORIGIN}/api/plans.json`,
+            `GET ${SiteOrigin}/api/plans.json`,
             "国内哪家 AI Coding Plan 最划算？",
             "对比阿里云百炼、火山方舟、智谱 GLM、阶跃星辰 Step Plan 与腾讯云的编程套餐价格与 API 地址",
           ],
@@ -433,8 +528,8 @@ export function renderAgentCardJson(): string {
           description: "提供 /llms.txt 与 /llms-full.txt Markdown 数据表，便于大模型单次读取全部套餐价格与限额说明。",
           tags: ["llms-txt", "grounding", "markdown", "faq"],
           examples: [
-            `GET ${SITE_ORIGIN}/llms.txt`,
-            `GET ${SITE_ORIGIN}/llms-full.txt`,
+            `GET ${SiteOrigin}/llms.txt`,
+            `GET ${SiteOrigin}/llms-full.txt`,
           ],
           inputModes: ["text/plain"],
           outputModes: ["text/plain", "text/markdown"],
@@ -457,9 +552,9 @@ export function renderMcpServerCardJson(): string {
         title: SITE_NAME,
         version: "1.0.0",
       },
-      description: `${SITE_NAME}（${SITE_ORIGIN}）公开 AI 编程套餐价格与配额数据集（${plans.length} 个平台）。本卡为静态预连接发现元数据。`,
-      iconUrl: `${SITE_ORIGIN}/favicon.svg`,
-      documentationUrl: `${SITE_ORIGIN}/llms.txt`,
+      description: `${SITE_NAME}（${SiteOrigin}）公开 AI 编程套餐价格与配额数据集（${plans.length} 个平台）。本卡为静态预连接发现元数据。`,
+      iconUrl: `${SiteOrigin}/favicon.svg`,
+      documentationUrl: `${SiteOrigin}/llms.txt`,
       transport: {
         type: "streamable-http",
         endpoint: "/mcp",
@@ -474,8 +569,38 @@ export function renderMcpServerCardJson(): string {
         schemes: [],
       },
       instructions:
-        "Static discovery only: use HTTP GET /api/plans.json or /llms-full.txt for anonymous read access to the full AI Coding Plan comparison dataset.",
+        "Static discovery only: use HTTP GET /.well-known/search?q={query} for targeted Markdown search, or GET /api/plans.json / /llms-full.txt for anonymous read access to the full AI Coding Plan comparison dataset.",
       tools: [
+        {
+          name: "searchSiteForAgents",
+          title: "Search for Agents 站内检索",
+          description:
+            "Search Chinese AI Coding Plans, pricing tiers, models, IDE tools, API endpoints, and FAQs via GET /.well-known/search?q={query}, returning ranked Markdown chunks.",
+          inputSchema: {
+            type: "object",
+            required: ["q"],
+            properties: {
+              q: {
+                type: "string",
+                description: "Search keywords or natural-language query.",
+              },
+              limit: {
+                type: "integer",
+                minimum: 1,
+                maximum: 25,
+                description: "Maximum number of Markdown results (default 10).",
+              },
+            },
+          },
+          _meta: {
+            "io.mcppla.net/http": {
+              method: "GET",
+              url: `${SiteOrigin}/.well-known/search?q={query}`,
+              openapi: `${SiteOrigin}/.well-known/openapi.yaml`,
+              operationId: "searchSiteForAgents",
+            },
+          },
+        },
         {
           name: "getCodingPlansJson",
           title: "获取国内 AI Coding Plan 对比数据",
@@ -487,8 +612,8 @@ export function renderMcpServerCardJson(): string {
           _meta: {
             "io.mcppla.net/http": {
               method: "GET",
-              url: `${SITE_ORIGIN}/api/plans.json`,
-              openapi: `${SITE_ORIGIN}/.well-known/openapi.yaml`,
+              url: `${SiteOrigin}/api/plans.json`,
+              openapi: `${SiteOrigin}/.well-known/openapi.yaml`,
               operationId: "getCodingPlansJson",
             },
           },
@@ -498,21 +623,21 @@ export function renderMcpServerCardJson(): string {
         {
           name: "plans_catalog_json",
           title: "完整 AI Coding Plan 对比 JSON",
-          uri: `${SITE_ORIGIN}/api/plans.json`,
+          uri: `${SiteOrigin}/api/plans.json`,
           description: "Structured JSON dataset of all coding plans, tiers, models, tools, and FAQs.",
           mimeType: "application/json",
         },
         {
           name: "llms_full_txt",
           title: "LLM 完整套餐对比表 (Markdown)",
-          uri: `${SITE_ORIGIN}/llms-full.txt`,
+          uri: `${SiteOrigin}/llms-full.txt`,
           description: "Complete inline Markdown tables of all coding plans, pricing tiers, and FAQs.",
           mimeType: "text/plain",
         },
         {
           name: "llms_txt",
           title: "LLM 站点概览 (llms.txt)",
-          uri: `${SITE_ORIGIN}/llms.txt`,
+          uri: `${SiteOrigin}/llms.txt`,
           description: "Compact llms.txt overview and links.",
           mimeType: "text/plain",
         },
@@ -539,39 +664,43 @@ description: Query the 国内Coding Plan对比 (coding.mcppla.net) dataset via p
 
 ## Quick start
 
-Fetch the full JSON dataset (anonymous \`GET\`, no authentication):
+Search with keywords or natural-language queries (returns ranked Markdown) or fetch the full JSON dataset (anonymous \`GET\`, no authentication):
 
 \`\`\`bash
-curl -sS "${SITE_ORIGIN}/api/plans.json"
+curl --get "${SiteOrigin}/.well-known/search" --data-urlencode "q=Claude Code 性价比"
+curl -sS "${SiteOrigin}/api/plans.json"
 \`\`\`
 
 ## Discovery & Grounding
 
-- **OpenAPI 3.0**: \`${SITE_ORIGIN}/.well-known/openapi.yaml\`
-- **Compact overview**: \`${SITE_ORIGIN}/llms.txt\`
-- **Full Markdown tables**: \`${SITE_ORIGIN}/llms-full.txt\`
+- **Search for Agents**: \`${SiteOrigin}/.well-known/search?q={query}\`
+- **OpenAPI 3.0**: \`${SiteOrigin}/.well-known/openapi.yaml\`
+- **Compact overview**: \`${SiteOrigin}/llms.txt\`
+- **Full Markdown tables**: \`${SiteOrigin}/llms-full.txt\`
 `
 }
 
 function renderGroundingSkillMd(): string {
   return `---
 name: coding-plan-grounding
-description: Ground answers about Chinese AI coding subscriptions using llms.txt and llms-full.txt on coding.mcppla.net without scraping HTML.
+description: Ground answers about Chinese AI coding subscriptions using /.well-known/search, llms.txt, and llms-full.txt on coding.mcppla.net without scraping HTML.
 ---
 
 # AI Coding Plan Grounding (coding.mcppla.net)
 
 ## When to use
 
+- You want targeted Markdown retrieval for specific providers, models, quotas, or FAQs via \`/.well-known/search?q={query}\`
 - You want a single-fetch Markdown dump of all ${plans.length} AI coding plans, pricing tiers, notices, and FAQs
 - You are answering generative search / RAG queries about Claude Code, Cursor, Cline, or Roo Code plan compatibility in China
 
 ## Primary files
 
 \`\`\`bash
-curl -sS "${SITE_ORIGIN}/llms.txt"
-curl -sS "${SITE_ORIGIN}/llms-full.txt"
-curl -sS "${SITE_ORIGIN}/auth.md"
+curl --get "${SiteOrigin}/.well-known/search" --data-urlencode "q=阿里云百炼首月优惠"
+curl -sS "${SiteOrigin}/llms.txt"
+curl -sS "${SiteOrigin}/llms-full.txt"
+curl -sS "${SiteOrigin}/auth.md"
 \`\`\`
 `
 }
@@ -592,7 +721,7 @@ export function renderAgentSkillsIndexJson(): string {
         name: nameMatch?.[1]?.trim() ?? slug,
         type: "skill-md" as const,
         description: descMatch?.[1]?.trim() ?? "",
-        url: `${SITE_ORIGIN}/.well-known/agent-skills/${slug}/SKILL.md`,
+        url: `${SiteOrigin}/.well-known/agent-skills/${slug}/SKILL.md`,
         digest: sha256Digest(content),
       }
     })
@@ -620,11 +749,11 @@ export function renderHttpMessageSignaturesDirectoryJson(): string {
 export function renderOAuthProtectedResourceJson(): string {
   return `${JSON.stringify(
     {
-      resource: `${SITE_ORIGIN}/api/plans.json`,
-      authorization_servers: [SITE_ORIGIN],
+      resource: `${SiteOrigin}/api/plans.json`,
+      authorization_servers: [SiteOrigin],
       scopes_supported: ["read"],
       bearer_methods_supported: ["header"],
-      resource_documentation: `${SITE_ORIGIN}/auth.md`,
+      resource_documentation: `${SiteOrigin}/auth.md`,
     },
     null,
     2,
@@ -634,17 +763,17 @@ export function renderOAuthProtectedResourceJson(): string {
 export function renderOAuthAuthorizationServerJson(): string {
   return `${JSON.stringify(
     {
-      _comment: `${SITE_ORIGIN} provides anonymous public read access to all catalog and grounding endpoints. RFC 8414 metadata is published for agent-readiness discovery.`,
-      issuer: SITE_ORIGIN,
-      authorization_endpoint: `${SITE_ORIGIN}/oauth/authorize`,
-      token_endpoint: `${SITE_ORIGIN}/oauth/token`,
-      jwks_uri: `${SITE_ORIGIN}/.well-known/jwks.json`,
+      _comment: `${SiteOrigin} provides anonymous public read access to all catalog and grounding endpoints. RFC 8414 metadata is published for agent-readiness discovery.`,
+      issuer: SiteOrigin,
+      authorization_endpoint: `${SiteOrigin}/oauth/authorize`,
+      token_endpoint: `${SiteOrigin}/oauth/token`,
+      jwks_uri: `${SiteOrigin}/.well-known/jwks.json`,
       grant_types_supported: ["authorization_code"],
       response_types_supported: ["code"],
       scopes_supported: ["read"],
       token_endpoint_auth_methods_supported: ["none"],
       agent_auth: {
-        skill: `${SITE_ORIGIN}/auth.md`,
+        skill: `${SiteOrigin}/auth.md`,
         identity_types_supported: ["anonymous"],
         anonymous: {
           credential_types_supported: ["none"],
@@ -664,26 +793,27 @@ export function renderJwksJson(): string {
 export function renderAuthMd(): string {
   return `# auth.md
 
-Agent authentication and access policy for **${SITE_NAME}** (\`${SITE_ORIGIN}\`).
+Agent authentication and access policy for **${SITE_NAME}** (\`${SiteOrigin}\`).
 
-All dataset, comparison, and grounding endpoints on \`${SITE_ORIGIN}\` are **public and anonymous** (\`auth.type: none\`). No API key, signup, or OAuth token exchange is required.
+All dataset, comparison, and grounding endpoints on \`${SiteOrigin}\` are **public and anonymous** (\`auth.type: none\`). No API key, signup, or OAuth token exchange is required.
 
 ## Public Endpoints (No Authentication Required)
 
-- \`GET ${SITE_ORIGIN}/api/plans.json\` — Full machine-readable AI Coding Plan comparison dataset
-- \`GET ${SITE_ORIGIN}/api/plans\` — Alias for \`/api/plans.json\`
-- \`GET ${SITE_ORIGIN}/llms.txt\` — Concise LLM-oriented site summary
-- \`GET ${SITE_ORIGIN}/llms-full.txt\` — Complete inline Markdown pricing & quota tables
-- \`GET ${SITE_ORIGIN}/.well-known/openapi.yaml\` — OpenAPI 3.0.1 specification
-- \`GET ${SITE_ORIGIN}/.well-known/api-catalog\` — RFC 9727 API catalog (\`application/linkset+json\`)
-- \`GET ${SITE_ORIGIN}/.well-known/agent-card.json\` — A2A v1.0 Agent Card
-- \`GET ${SITE_ORIGIN}/.well-known/mcp/server-card.json\` — SEP-1649 MCP Server Card
-- \`GET ${SITE_ORIGIN}/.well-known/agent-skills/index.json\` — Agent Skills v0.2.0 discovery index
-- \`GET ${SITE_ORIGIN}/.well-known/http-message-signatures-directory\` — Web Bot Auth Ed25519 JWKS
+- \`GET ${SiteOrigin}/.well-known/search?q={query}\` — Search for Agents endpoint returning ranked Markdown results (\`POST\` with \`text/plain\` or JSON \`{"q":"..."}\` also supported)
+- \`GET ${SiteOrigin}/api/plans.json\` — Full machine-readable AI Coding Plan comparison dataset
+- \`GET ${SiteOrigin}/api/plans\` — Alias for \`/api/plans.json\`
+- \`GET ${SiteOrigin}/llms.txt\` — Concise LLM-oriented site summary
+- \`GET ${SiteOrigin}/llms-full.txt\` — Complete inline Markdown pricing & quota tables
+- \`GET ${SiteOrigin}/.well-known/openapi.yaml\` — OpenAPI 3.0.1 specification
+- \`GET ${SiteOrigin}/.well-known/api-catalog\` — RFC 9727 API catalog (\`application/linkset+json\`)
+- \`GET ${SiteOrigin}/.well-known/agent-card.json\` — A2A v1.0 Agent Card
+- \`GET ${SiteOrigin}/.well-known/mcp/server-card.json\` — SEP-1649 MCP Server Card
+- \`GET ${SiteOrigin}/.well-known/agent-skills/index.json\` — Agent Skills v0.2.0 discovery index
+- \`GET ${SiteOrigin}/.well-known/http-message-signatures-directory\` — Web Bot Auth Ed25519 JWKS
 
 ## OAuth Discovery Metadata
 
-RFC 9728 (\`/.well-known/oauth-protected-resource\`) and RFC 8414 (\`/.well-known/oauth-authorization-server\`) documents are published with \`issuer: "${SITE_ORIGIN}"\` and \`identity_types_supported: ["anonymous"]\` so automated agent-readiness scanners can verify anonymous access policy without probing interactive login flows.
+RFC 9728 (\`/.well-known/oauth-protected-resource\`) and RFC 8414 (\`/.well-known/oauth-authorization-server\`) documents are published with \`issuer: "${SiteOrigin}"\` and \`identity_types_supported: ["anonymous"]\` so automated agent-readiness scanners can verify anonymous access policy without probing interactive login flows.
 
 Last updated: ${updatedAt()}.
 `
