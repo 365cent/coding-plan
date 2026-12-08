@@ -10,7 +10,7 @@ import {
 
 export { effectiveToolCount }
 
-export const DEFAULT_TABLE_LEADER_IDS = ["aliyun-token", "ark-agent", "tencent"] as const
+export const DEFAULT_TABLE_LEADER_IDS = ["ark-agent", "aliyun-token", "baidu", "tencent"] as const
 
 export type PlanMetrics = {
   price: number
