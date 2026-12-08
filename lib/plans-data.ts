@@ -1031,10 +1031,11 @@ export const plans: Plan[] = [
     notice:
       "支持连续包月与包年（包年约相当于 10 个月价格）。额度按官网 API 标准价折算为积分扣减（1,000 积分 = ¥7）。Go / Explore / Build 均有 5 小时和每周两重用量上限；Scale 不限 5 小时，仅限每周总量，并包含高峰期优先与 API Key。闲时优惠：每天 23:00–次日 09:00（UTC+8）在 MiniMax Code 内使用语言模型，仅按 0.5 倍扣减订阅额度（不含积分包，用订阅 Key 接第三方工具不享受），详见 https://platform.minimax.cn/docs/m-plan/off-peak-offer",
     models: [
-      "MiniMax M3.1 Flash Preview",
+      "MiniMax M4",
+      "MiniMax M3.1 Flash",
       "MiniMax H3",
-      "image-01",
-      "image-01-live",
+      "MiniMax H3 Image",
+      "MiniMax H3 Image Highspeed",
       "Speech 2.8 HD",
       "Speech 2.8 Turbo",
     ],
