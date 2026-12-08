@@ -61,8 +61,6 @@ export function serializePlanRecord(plan: Plan) {
     billingUnit: plan.billingUnit,
     officialUrl: plan.links.official,
     comparableMonthlyPriceCny: minMonthly ?? null,
-    quarterlyPriceCny: plan.quarterlyPrice ?? null,
-    yearlyPriceCny: plan.yearlyPrice ?? null,
     lowestFirstMonthPriceCny: firstMonth ?? null,
     basicTierName: basic?.name ?? null,
     estimatedMonthlyRequests: monthlyReqEq ?? null,
@@ -203,8 +201,6 @@ export function renderLlmsFullTxt(): string {
         ? [`- **API Endpoints**: ${endpoints.map((ep) => `${ep.provider} (${ep.region}): ${ep.url}`).join("; ")}`]
         : []),
       `- **Entry Regular Monthly Price**: ${minPrice !== undefined ? `¥${minPrice}/月` : "N/A"}`,
-      ...(plan.quarterlyPrice !== undefined ? [`- **Entry Quarterly Price**: ¥${plan.quarterlyPrice}/季`] : []),
-      ...(plan.yearlyPrice !== undefined ? [`- **Entry Yearly Price**: ¥${plan.yearlyPrice}/年`] : []),
       `- **Estimated Requests per CNY**: ${reqPerYuan !== undefined ? `${Math.round(reqPerYuan * 10) / 10} 次/元` : "N/A"}`,
       `- **Supported Models (${plan.models.length})**: ${plan.models.join(", ")}`,
       `- **Supported Tools (${effectiveToolCount(plan)})**: ${plan.tools.join(", ")}`,
@@ -412,8 +408,6 @@ components:
         billingUnit: { type: string }
         officialUrl: { type: string, format: uri }
         comparableMonthlyPriceCny: { type: number, nullable: true }
-        quarterlyPriceCny: { type: number, nullable: true }
-        yearlyPriceCny: { type: number, nullable: true }
         lowestFirstMonthPriceCny: { type: number, nullable: true }
         basicTierName: { type: string, nullable: true }
         estimatedMonthlyRequests: { type: integer, nullable: true }

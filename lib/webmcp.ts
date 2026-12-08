@@ -42,8 +42,6 @@ function summarizePlan(plan: Plan): JsonObject {
     category: plan.category,
     billingUnit: plan.billingUnit,
     comparableMonthlyPriceCny: planComparableMonthlyPrice(plan) ?? null,
-    quarterlyPriceCny: plan.quarterlyPrice ?? null,
-    yearlyPriceCny: plan.yearlyPrice ?? null,
     lowestFirstMonthPriceCny: lowestFirstMonthInPlan(plan) ?? null,
     requestsPerYuan: reqPerYuan !== undefined ? Math.round(reqPerYuan * 10) / 10 : null,
     models: plan.models,

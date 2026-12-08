@@ -258,8 +258,6 @@ function buildPlanDocument(plan: Plan, planRank: number): SearchDocument {
     `- **Billing Unit**: ${plan.billingUnit}`,
     `- **Entry Regular Monthly Price**: ${minMonthly !== undefined ? `¥${minMonthly}/月` : "按量/免费"}`,
     ...(firstMonth !== undefined ? [`- **Lowest First-Month Promo**: ¥${firstMonth}`] : []),
-    ...(plan.quarterlyPrice !== undefined ? [`- **Entry Quarterly Price**: ¥${plan.quarterlyPrice}/季`] : []),
-    ...(plan.yearlyPrice !== undefined ? [`- **Entry Yearly Price**: ¥${plan.yearlyPrice}/年`] : []),
     ...(reqPerYuan !== undefined
       ? [`- **Estimated Requests per CNY**: ${Math.round(reqPerYuan * 10) / 10} 次/元`]
       : []),
