@@ -1915,12 +1915,14 @@ export const plans: Plan[] = [
     product: "OpenDesign Go",
     category: "其他",
     links: {
-      official: "https://open-design.ai/pricing/",
-      affiliate: "https://open-design.ai/cloud/r/GjWDyDgKNvyW",
+      official:
+        "https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_007&ref=7d6f619bf39141618e25a078c27b85c1",
+      affiliate:
+        "https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_007&ref=7d6f619bf39141618e25a078c27b85c1",
     },
     logo: { src: "/logos/opendesign.svg", alt: "OpenDesign" },
     notice:
-      "黑五活动：全档位首月 8 折（Go $8 / Plus $16 / Pro $80 / Max $160）；GLM-5.4、DeepSeek V4.1 Flash / Eco、Hunyuan 4 Flash 在 Pro/Max 享 7 天无限量（Max 含 GLM-5.4 优先队列）；Claude / GPT / HappyWan 在 Pro 9 折、Max 8 折；API 按量充值黑五加赠 $20–$750。",
+      "专属链接含 1 张重置卡；黑五活动：全档位首月 8 折（Go $8 / Plus $16 / Pro $80 / Max $160）；GLM-5.4、DeepSeek V4.1 Flash / Eco、Hunyuan 4 Flash 在 Pro/Max 享 7 天无限量（Max 含 GLM-5.4 优先队列）；Claude / GPT / HappyWan 在 Pro 9 折、Max 8 折；API 按量充值黑五加赠 $20–$750。",
     models: [
       "MiniMax M4",
       "GLM-5.4",
@@ -2040,7 +2042,7 @@ export const plans: Plan[] = [
       "DSH",
     ],
     toolCount: 11,
-    tags: ["美元用量", "共享工作区", "BYOK", "黑五特惠"],
+    tags: ["送重置卡", "美元用量", "共享工作区", "BYOK", "黑五特惠"],
   },
   {
     id: "cucloud-token",
