@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Notify search engines via IndexNow after each commit.
+# The actual script is versioned at scripts/indexnow-submit.sh.
+REPO_ROOT=$(git rev-parse --show-toplevel)
+bash "$REPO_ROOT/scripts/indexnow-submit.sh" || true
