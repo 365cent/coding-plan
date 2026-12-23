@@ -97,7 +97,193 @@ export function DatasetJsonLd({ totalPlans }: { totalPlans: number }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
 }
 
+type ReturnPolicyCategory =
+  | "MerchantReturnFiniteReturnWindow"
+  | "MerchantReturnUnlimitedWindow"
+  | "MerchantReturnNotPermitted"
+
+type PlanReturnPolicy = {
+  category: ReturnPolicyCategory
+  days?: number
+  link: string
+}
+
+const OFFER_VALID_FROM = "2026-01-01"
+
+const DIGITAL_SHIPPING_DETAILS = {
+  "@type": "OfferShippingDetails",
+  shippingRate: {
+    "@type": "MonetaryAmount",
+    value: 0,
+    currency: "CNY",
+  },
+  shippingDestination: {
+    "@type": "DefinedRegion",
+    addressCountry: "CN",
+  },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: {
+      "@type": "QuantitativeValue",
+      minValue: 0,
+      maxValue: 0,
+      unitCode: "DAY",
+    },
+    transitTime: {
+      "@type": "QuantitativeValue",
+      minValue: 0,
+      maxValue: 0,
+      unitCode: "DAY",
+    },
+  },
+} as const
+
+// Verified 2026-12-23 against official vendor agreements, FAQs, and billing docs.
+const PLAN_RETURN_POLICIES: Record<string, PlanReturnPolicy> = {
+  // Finite refund windows
+  ark: {
+    category: "MerchantReturnFiniteReturnWindow",
+    days: 7,
+    link: "https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh",
+  },
+  huawei: {
+    category: "MerchantReturnFiniteReturnWindow",
+    days: 5,
+    link: "https://support.huaweicloud.com/usermanual-billing/unsubscription_topic_2000010.html",
+  },
+  glm: {
+    category: "MerchantReturnFiniteReturnWindow",
+    days: 7,
+    link: "https://docs.bigmodel.cn/cn/terms/subscription-agreement",
+  },
+  "opencode-go": {
+    category: "MerchantReturnFiniteReturnWindow",
+    days: 14,
+    link: "https://opencode.ai/legal/refund-policy",
+  },
+  "opendesign-go": {
+    category: "MerchantReturnFiniteReturnWindow",
+    days: 2,
+    link: "https://open-design.ai/refund-policy/",
+  },
+  // Discontinued with open refund portal for existing balances
+  infini: {
+    category: "MerchantReturnUnlimitedWindow",
+    link: "https://docs.infini-ai.com/legal/sensitive-personal-information-authorization.html",
+  },
+  // Non-refundable / no unconditional fixed window
+  "ark-agent": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+  },
+  "tuanjie-codely": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://unity.cn/tuanjie/legal/terms-of-service",
+  },
+  "aliyun-token": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://help.aliyun.com/zh/model-studio/token-plan-faq",
+  },
+  "zai-glm": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://docs.z.ai/legal-agreement/subscription-terms",
+  },
+  kimi: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://www.kimi.com/user/agreement/paidServiceAgreement",
+  },
+  xfyun: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.4%20Token%20Plan%20%E4%B8%AA%E4%BA%BA%E7%89%88.html",
+  },
+  "xiaomi-mimo": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://mimo.mi.com/docs/zh-CN/quick-start/terms/user-agreement",
+  },
+  minimax: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://platform.minimax.cn/protocol/paid-agreement",
+  },
+  "step-plan": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://platform.stepfun.com/docs/zh/agreement/step-plan",
+  },
+  tencent: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://cloud.tencent.com/document/product/1823/130060",
+  },
+  "tencent-general": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://cloud.tencent.com/document/product/1823/130060",
+  },
+  scnet: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://www.scnet.cn/help/docs/mainsite/maas/plans/token-plan.html",
+  },
+  jdcloud: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://docs.jdcloud.com/cn/online-buying/refund",
+  },
+  baidu: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+  },
+  moorethreads: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://help.jd.com/user/issue/330-936.html",
+  },
+  ucloud: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://www.compshare.cn/docs/modelverse/package_plan/package",
+  },
+  "cucloud-token": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://support.cucloud.cn/document/127/591/2357.html?arcid=7080&id=2357",
+  },
+  "ctyun-coding": {
+    category: "MerchantReturnNotPermitted",
+    link: "https://www.ctyun.cn/document/11061839/11062372",
+  },
+  cursor: {
+    category: "MerchantReturnNotPermitted",
+    link: "https://spacexsi.com/legal/bundled-subscription-terms",
+  },
+}
+
+function resolveAbsoluteImageUrl(plan: Plan): string | undefined {
+  const src = plan.logo?.src ?? "/og-image.png"
+  if (/^https?:\/\//i.test(src)) return src
+  if (!siteUrl) return undefined
+  return `${siteUrl}${src.startsWith("/") ? "" : "/"}${src}`
+}
+
+function resolveOfferAvailability(plan: Plan): string {
+  const regularTiers = plan.tiers.filter((t) => !t.isFirstMonthOnly)
+  if (regularTiers.length > 0 && regularTiers.every((t) => t.discontinuedForNewSales === true)) {
+    return "https://schema.org/Discontinued"
+  }
+  return "https://schema.org/OnlineOnly"
+}
+
+function resolveReturnPolicy(plan: Plan) {
+  const policy = PLAN_RETURN_POLICIES[plan.id]
+  const category: ReturnPolicyCategory = policy?.category ?? "MerchantReturnNotPermitted"
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "CN",
+    returnPolicyCategory: `https://schema.org/${category}`,
+    ...(category === "MerchantReturnFiniteReturnWindow" && policy?.days != null
+      ? {
+          merchantReturnDays: policy.days,
+          returnFees: "https://schema.org/FreeReturn",
+        }
+      : {}),
+    ...(policy?.link ? { merchantReturnLink: policy.link } : {}),
+  }
+}
+
 export function ItemListJsonLd({ plans }: { plans: Plan[] }) {
+  const priceValidUntil = `${new Date().getUTCFullYear() + 1}-12-31`
   const data = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -110,6 +296,7 @@ export function ItemListJsonLd({ plans }: { plans: Plan[] }) {
       const minPrice = rawMonthly !== undefined ? Math.round(rawMonthly) : undefined
       const models = plan.models.slice(0, 3).join("、")
       const desc = `${plan.company}的${plan.product}，支持${models}等模型，最低¥${minPrice ?? "—"}/月`
+      const imageUrl = resolveAbsoluteImageUrl(plan)
       return {
         "@type": "ListItem",
         position: idx + 1,
@@ -117,18 +304,23 @@ export function ItemListJsonLd({ plans }: { plans: Plan[] }) {
           "@type": "Product",
           name: `${plan.product} — ${plan.company}`,
           description: desc,
+          ...(imageUrl ? { image: imageUrl } : {}),
           brand: {
             "@type": "Brand",
             name: plan.company,
           },
           ...(plan.links.official ? { url: plan.links.official } : {}),
-          ...(minPrice != null
+          ...(minPrice != null && minPrice > 0
             ? {
                 offers: {
                   "@type": "Offer",
                   priceCurrency: "CNY",
                   price: String(minPrice),
-                  priceValidUntil: "2026-12-31",
+                  availability: resolveOfferAvailability(plan),
+                  validFrom: OFFER_VALID_FROM,
+                  priceValidUntil,
+                  hasMerchantReturnPolicy: resolveReturnPolicy(plan),
+                  shippingDetails: DIGITAL_SHIPPING_DETAILS,
                   ...(plan.links.official ? { url: plan.links.official } : {}),
                 },
               }
