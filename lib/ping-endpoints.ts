@@ -70,7 +70,7 @@ const ENDPOINT_SEEDS: PingEndpointSeed[] = [
   { planId: "kimi", provider: "Kimi", url: "https://api.kimi.com/coding/v1", region: "domestic" },
   { planId: "cursor", provider: "Cursor", url: "https://api2.cursor.sh/", region: "international" },
   { planId: "scnet", provider: "超算互联网", url: "https://api.scnet.cn/api/llm/v1", region: "domestic" },
-  { planId: "ctyun-coding", provider: "天翼云", url: "https://eaichat.ctyun.cn/ai/platform/v2/cp", region: "domestic" },
+  { planId: "ctyun-coding", provider: "天翼云", url: "https://ai.ctaigw.cn/coding/v1", region: "domestic" },
 ]
 
 const PLANS_BY_ID = new Map(plans.map((p) => [p.id, p]))
