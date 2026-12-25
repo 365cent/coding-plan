@@ -140,7 +140,7 @@ export function renderLlmsTxt(): string {
   }
 
   return `# ${SITE_NAME} — coding.mcppla.net
-> 国内主流 AI Coding Plan（AI编程订阅套餐）性价比横评与实时价格对比目录。覆盖阿里云百炼、字节火山方舟、腾讯云、智谱GLM、Kimi、MiniMax、阶跃星辰Step Plan、百度千帆、京东云、小米MiMo、科大讯飞、天翼云、Unity团结引擎、Cursor、OpenCode 等 ${plans.length} 个平台，逐项对比月付/年付价格、首月优惠、可用模型、5小时/周/月配额与每元等效请求数。更新于 ${date}。
+> 国内主流 AI Coding Plan（AI编程订阅套餐）性价比横评与实时价格对比目录。覆盖 OpenDesign、阿里云百炼、字节火山方舟、腾讯云、智谱GLM、Kimi、MiniMax、阶跃星辰Step Plan、百度千帆、京东云、小米MiMo、科大讯飞、天翼云、Unity团结引擎、Cursor、OpenCode 等 ${plans.length} 个平台，逐项对比月付/年付价格、首月优惠、可用模型、5小时/周/月配额与每元等效请求数。更新于 ${date}。
 
 ## Site Overview
 - **Name**: ${SITE_NAME}

@@ -204,7 +204,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/unity-cn.png", alt: "Unity团结引擎" },
     notice:
-      "首购赠 10,000 积分；年付活动：前 2 个月 5 折（Ultra 6 折）、后 10 个月 7 折（Lite ¥784/¥1,176、Pro ¥2,624/¥3,936、Max ¥5,184/¥7,776、Ultra ¥10,561.6/¥15,456）。闲时窗口 LLM 积分消耗减半；扣费顺序为赠送→订阅→增值包。Max 加赠 25%（每周赠 10,000 积分），Ultra 加赠 30%（每周赠 18,750 积分）。Ultra 不设 5 小时窗口，仅受周/月额度约束。",
+      "首购赠送 10,000 积分。年付前 2 个月按 5 折计费，Ultra 档前 2 个月按 6 折计费，后 10 个月按 7 折计费。各档年付活动价与原价分别为 Lite ¥784 与 ¥1,176、Pro ¥2,624 与 ¥3,936、Max ¥5,184 与 ¥7,776、Ultra ¥10,561.6 与 ¥15,456。闲时窗口大语言模型积分消耗减半，扣费顺序依次为赠送积分、订阅积分和增值包。Max 每周加赠 10,000 积分即 25%，Ultra 每周加赠 18,750 积分即 30%。Ultra 不设 5 小时限额，仅受每周和每月额度约束。",
     models: [
       "DeepSeek V4 Flash",
       "DeepSeek V4.1 Flash",
@@ -296,7 +296,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/qwen.svg", alt: "通义千问" },
     notice:
-      "Qwen4-Max 首发上线 Token Plan，HappyWan 首发上线，Token Plan + Qoder CN 组合购再减 ¥5。个人版月 Credits 额度最高提升约 78%，新客首购部分档位低至 5 折（Qwen4-Max 尝鲜限时 2 折以订购页为准）；邀新最高 1000 元代金券。2026 年 9 月 22 日起个人版取消周限额、Credits 按月重置。22:00–08:00 Night Plan 等限时优惠以控制台为准。个人版与团队版可同时持有。",
+      "支持 Qwen4-Max 与 HappyWan 模型。Token Plan 与 Qoder CN 组合购买立减 ¥5。新客首购部分档位低至 5 折，邀请新用户最高可得 ¥1,000 代金券。个人版不设周限额，Credits 按月重置，且可与团队版同时持有。每日 22:00 至次日 08:00 UTC+8 的 Night Plan 及其他限时折扣以阿里云控制台订购页为准。",
     models: [
       "Qwen Auto",
       "Qwen 4.0 Max",
@@ -422,7 +422,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/volcengine.png", alt: "火山引擎" },
     notice:
-      "Lite/Pro 首两个月 2.5 折普惠活动已于 2026 年 11 月 8 日结束，新购、续费、升配按连续包月刊例价 ¥40/¥200/月，已购订单权益不变。连续包季 9.7 折 ¥116.40/¥582（刊例 ¥120/¥600）、连续包年 9.5 折 ¥456/¥2,280（刊例 ¥480/¥2,400）。邀请裂变等叠加优惠以订购页为准；部分模型限时抵扣系数活动仍以控制台为准。",
+      "Lite 与 Pro 新购、续费和升配均按连续包月刊例价计费，分别为 ¥40 每月和 ¥200 每月。连续包季享 9.7 折，Lite 为 ¥116.40，Pro 为 ¥582。连续包年享 9.5 折，Lite 为 ¥456，Pro 为 ¥2,280。邀请优惠及部分模型的限时抵扣系数以火山方舟控制台和订购页为准。",
     models: [
       "Auto",
       "Doubao Seed 2.0",
@@ -480,7 +480,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/volcengine.png", alt: "火山引擎" },
     notice:
-      "2026年6月8日至2027年3月31日，Small/Medium 新购、续费、升配享连续包月首两个月 2.5 折（¥9.9/¥49.9），第三个月起恢复刊例价（¥40/¥200）；连续包季 4.9 折 ¥59.80/¥299.80（刊例 ¥120/¥600）、连续包年 8.7 折 ¥419.80/¥2,099.80（刊例 ¥480/¥2,400）。每账号最多两个月月付特惠，资格在新购、续费、升配间共享，使用后不因升档或退订等重新获得，名额有限。支持 1M 上下文；GLM-5.3 即将下线。",
+      "2026-06-08 至 2027-03-31 期间，Small 与 Medium 新购、续费和升配享连续包月前 2 个月 2.5 折，分别为 ¥9.9 与 ¥49.9，第 3 个月起恢复刊例价 ¥40 与 ¥200。同期连续包季享 4.9 折，Small 为 ¥59.80，Medium 为 ¥299.80。连续包年享 8.7 折，Small 为 ¥419.80，Medium 为 ¥2,099.80。每账号限享 2 个月月付特惠，名额有限，资格在新购、续费和升配间共享且不因升档或退订重置。支持 1M 上下文，GLM-5.3 即将下线。",
     models: [
       "Doubao Seed 2.0 Mini",
       "Doubao Seed 2.0 Lite",
@@ -591,7 +591,7 @@ export const plans: Plan[] = [
     links: { official: "https://codearts.huaweicloud.com/pricing" },
     logo: { src: "/logos/huawei.png", alt: "华为云" },
     notice:
-      "2026 年 11 月 28 日改版为 5 档个人套餐，每日赠送积分当日有效不结转。签到/新客 300 积分/学生 4,000 积分活动截止 2026 年 12 月 31 日。企业专业版 ¥198/席/月（2,000 积分/席）。",
+      "个人版提供 5 档套餐，每日赠送积分仅当日有效且不结转。签到、新客赠送 300 积分与学生认证赠送 4,000 积分活动截至 2026-12-31。企业专业版定价 ¥198 每席每月，每席包含 2,000 积分。",
     models: [
       "智速模式",
       "GLM-5.2",
@@ -672,7 +672,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/bigmodel.svg", alt: "智谱AI" },
     notice:
-      "限时活动（2026-11-24 至 2026-12-24）：调用 GLM-5.3-Flash（含视觉理解 MCP）按原抵扣系数 50% 结算（Input 2.3→1.15、Cached 0.56→0.28、Output 8→4），可用额度翻倍（个人版与团队版均适用）。官方公告（2026-07-30）：GLM Coding Plan 已更新为按 Token 消耗的积分制；新个人版 Lite/Pro/Max 为 ¥118/538/1,078/月。现有套餐权益不受影响，周末全天按非高峰规则抵扣。V1 用户到期前可按历史 V2 价 ¥49/149/469/月续订或升级（包季 9 折、包年 8 折）；团队套餐到期后可订阅新版。详情：https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "GLM Coding Plan 采用按 Token 消耗的积分制，个人版 Lite、Pro、Max 定价分别为 ¥118、¥538 和 ¥1,078 每月。周末全天按非高峰规则抵扣积分。存量 V1 用户到期前可按历史 V2 价格续订或升级，Lite、Pro、Max 分别为 ¥49、¥149 和 ¥469 每月，包季 9 折，包年 8 折。团队老套餐到期后可转为新版。官方说明见 https://docs.bigmodel.cn/cn/coding-plan/overview",
     models: ["GLM 5.4", "GLM 5.3", "GLM 5.3 Flash"],
     tiers: [
       {
@@ -747,7 +747,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/zai.svg", alt: "Z.ai" },
     notice:
-      "限时活动（2026-11-24 至 2026-12-24）：调用 GLM-5.3-Flash（含视觉理解 MCP）按原抵扣系数 50% 结算（Input 2.3→1.15、Cached 0.56→0.28、Output 8→4），可用额度翻倍。非高峰时段享 5 折积分消耗（高峰为周一至周五 14:00–18:00 UTC+8）。详情：https://docs.z.ai/devpack/overview",
+      "非高峰时段调用享 5 折积分消耗，高峰时段为周一至周五 14:00 至 18:00 UTC+8。官方说明见 https://docs.z.ai/devpack/overview",
     models: ["GLM 5.4", "GLM 5.3", "GLM 5.3 Flash"],
     tiers: [
       {
@@ -906,7 +906,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/xfyun.png", alt: "讯飞星辰" },
     notice:
-      "Token Plan 个人版：统一凭证接入 9 款旗舰模型，支持包月/包季/包年。生效期内再次购买任意档位将作为下一周期自动接续（积分不叠加）；不支持礼品卡支付，订阅生效后不支持退款。企业集采：yanmeng6@iflytek.com。限时积分折扣（Spark-X2.6 5 折；DeepSeek-V4-Pro-0813 / GLM-5.3 / GLM-5.3-Flash / GLM-5.4 / Kimi-K2.7-Code / Kimi-K3.1-Pro 7 折；DeepSeek-V4.1-Flash-1214 5 折；MiniMax-M4 原价）。DeepSeek R1/V3 免费调用权益已失效，需开启后付费继续使用。须使用 Token Plan 专属 API Key 与 Base URL（https://maas-token-api.cn-huabei-1.xf-yun.com/v2）。另提供 Token Plan 团队版与 Coding Plan。",
+      "星辰 Token Plan 个人版以统一凭证接入 9 款模型，支持包月、包季和包年。生效期内续购任意档位会顺延至下一周期，积分不叠加。不支持礼品卡支付，订阅生效后不支持退款。当前积分折扣为 Spark-X2.6 与 DeepSeek-V4.1-Flash-1214 享 5 折，DeepSeek-V4-Pro-0813、GLM-5.3、GLM-5.3-Flash、GLM-5.4、Kimi-K2.7-Code 与 Kimi-K3.1-Pro 享 7 折，MiniMax-M4 按原价计费。调用时须使用 Token Plan 专属 API Key 与接口地址 https://maas-token-api.cn-huabei-1.xf-yun.com/v2 。企业集采可联系 yanmeng6@iflytek.com，平台同时提供团队版与 Coding Plan。",
     models: [
       "Spark-X2.6",
       "DeepSeek-V4-Pro-0813",
@@ -963,7 +963,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/xiaomi.svg", alt: "小米" },
     notice:
-      "MiMo-V2.5-Pro / MiMo-V2.5 已于 2026-10-21 10:00（UTC+8）正式下线，原模型名称已失效，请切换至 V2.6 系列（文本模型 / 全模态 / 语音）。提供个人版与团队版（NEW）：个人版首购 88 折（每账号限 1 次，Lite ¥34 / Standard ¥87 / Pro ¥289 / Max ¥579），团队版不参与首购；个人版和团队版连续包年均享 88 折（首购优惠不参与包年）。非高峰期 00:00–08:00（UTC+8，即 UTC 16:00–24:00）享 0.8× 消耗系数；TTS 模型限时免费；Pro / Max 限时开放 UltraSpeed 超高速旗舰推理模型；支持加购 MiMo Claw ¥14.90/月（首次优惠）。邀好友首单 9 折，最高返实付 20%（首单返 10%，Standard/Max 年费会员翻倍；注册各得 ¥10）。",
+      "MiMo Token Plan 提供个人版与团队版。个人版首购享 8.8 折且每账号限 1 次，折后 Lite 为 ¥34、Standard 为 ¥87、Pro 为 ¥289、Max 为 ¥579，团队版不参与首购优惠。个人版与团队版连续包年均享 8.8 折，不与首购优惠叠加。每日 00:00 至 08:00 UTC+8 非高峰时段按 0.8 倍消耗额度。TTS 语音模型限时免费，Pro 与 Max 档位限时开放 UltraSpeed 推理模型。支持以 ¥14.90 每月首次优惠价加购 MiMo Claw。邀请好友首单享 9 折并返实付 10%，Standard 与 Max 年费会员返现翻倍至 20%，双方注册各得 ¥10。",
     models: [
       "MiMo V2.6 Pro",
       "MiMo V2.6 Flash",
@@ -1047,7 +1047,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/minimax.svg", alt: "MiniMax" },
     notice:
-      "支持连续包月与包年（包年约相当于 10 个月价格）。额度按官网 API 标准价折算为积分扣减（1,000 积分 = ¥7）。Go / Explore / Build 均有 5 小时和每周两重用量上限；Scale 不限 5 小时，仅限每周总量，并包含高峰期优先与 API Key。闲时优惠：每天 23:00–次日 09:00（UTC+8）在 MiniMax Code 内使用语言模型，仅按 0.5 倍扣减订阅额度（不含积分包，用订阅 Key 接第三方工具不享受），详见 https://platform.minimax.cn/docs/m-plan/off-peak-offer",
+      "MiniMax M Plan 支持连续包月与连续包年，包年费用约等于 10 个月价格。订阅额度按官网 API 标准价折算积分扣减，1,000 积分折合 ¥7。Go、Explore 与 Build 档位同时受 5 小时窗口与每周总量限制，Scale 档位不设 5 小时上限，仅限每周总量并包含高峰期优先保障与 API Key。每日 23:00 至次日 09:00 UTC+8 在 MiniMax Code 内调用语言模型按 0.5 倍扣减订阅额度，积分包及第三方工具接入不参与该优惠。详见 https://platform.minimax.cn/docs/m-plan/off-peak-offer",
     models: [
       "MiniMax M4",
       "MiniMax M3.1 Flash",
@@ -1133,7 +1133,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/stepfun.svg", alt: "阶跃星辰" },
     notice:
-      "1 元 = 1,000,000 Credit，按月发放不结转。Studio（studio.stepfun.com）可额外使用相当于套餐 40% 的专属创作额度。工作日高峰（09:00–12:00、14:00–18:00）按低谷 2 倍扣减；Step Plan 通道下 Step 5 Preview 缓存命中输入保持 ¥0.35/M。2026-11-20 起 Mini（400M / ¥49）停止新购，Max 由 40,000M / ¥699 调整为 20,000M / ¥399；旧订户订阅期内原价与额度保留，自动续费按原价，到期后 15×24 小时内可回购原档。加油包（30 天有效）：小油包 ¥49 / 400M、大油包 ¥99 / 1,600M。公告：https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+      "Step Plan 按 ¥1 折合 1,000,000 Credit 计费，额度按月发放且不结转。用户可在 studio.stepfun.com 额外使用相当于套餐 40% 的专属创作额度。工作日 09:00 至 12:00 与 14:00 至 18:00 为高峰时段，扣减倍率为低谷时段的 2 倍。Step 5 Preview 缓存命中输入价格为 ¥0.35 每百万 Token。Mini 档已停止新购，Max 档现为 ¥399 每月含 20,000M Credit，存量老用户订阅期内保留原价与原额度，到期后 15 天内可按原档回购。30 天有效加油包分为 ¥49 含 400M Credit 与 ¥99 含 1,600M Credit 两档。公告见 https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
     models: [
       "Step 5",
       "Step 5 Preview",
@@ -1223,7 +1223,7 @@ export const plans: Plan[] = [
       affiliate: "https://cloud.infini-ai.com/login?redirect=/genstudio/invitation&invite_code=BewkvUYk",
     },
     logo: { src: "/logos/infini.png", alt: "无问芯穹" },
-    notice: "个人版 Coding Plan 服务已于 2026 年 6 月 26 日停售，各档位不再开放新购。",
+    notice: "无问芯穹个人版 Coding Plan 已于 2026-06-26 停售，各档位不再开放新购。",
     models: ["DeepSeek V3.2", "DeepSeek V3.2 Thinking", "Kimi K2.5", "MiniMax M2.1", "MiniMax M2.5", "GLM 4.7", "GLM 5"],
     tiers: [
       {
@@ -1271,7 +1271,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/tencentcloud.png", alt: "腾讯云" },
     notice:
-      "限时积分抵扣新一轮：2026-12-21 12:00–12-31 12:00（北京时间），接替 2026-12-04 调整；Hy Token Plan 刊例价不变（¥28/¥78/¥238/¥468 每月）。按百万 tokens 积分抵扣（区分输入、输出、缓存命中），官方已取消各档位可用 token 数预估。混元模型侧仍适用 Hy4 flash 输入 8.8、Hy4 输入 60 积分/百万 tokens 等既有口径；Hy4 preview 已下线，Hy3 将于 2026-12-30 下线。与通用 Token Plan 共用 API Key。积分抵扣规则：https://cloud.tencent.com/document/product/1823/133811；限时活动：https://cloud.tencent.com/document/product/1823/140042",
+      "腾讯云 Hy Token Plan 限时积分抵扣活动时间为 2026-12-21 12:00 至 2026-12-31 12:00 UTC+8，刊例价保持每月 ¥28、¥78、¥238 和 ¥468。积分按每百万 Token 区分输入、输出和缓存命中抵扣，官方不提供固定 Token 总量预估。Hy4 flash 输入为 8.8 积分每百万 Token，Hy4 输入为 60 积分每百万 Token。Hy3 将于 2026-12-30 下线。Hy Token Plan 与通用 Token Plan 共用 API Key。抵扣规则见 https://cloud.tencent.com/document/product/1823/133811 ，限时活动见 https://cloud.tencent.com/document/product/1823/140042",
     models: ["Hy4", "Hy4 flash", "Hy3", "hy3-preview", "hy3-202608"],
     tiers: [
       {
@@ -1339,7 +1339,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/tencentcloud.png", alt: "腾讯云" },
     notice:
-      "限时积分抵扣新一轮：2026-12-21 12:00–12-31 12:00（北京时间），接替 2026-12-04；通用 Token Plan 刊例价不变（¥39/¥99/¥299/¥599 每月）。第三方模型限时抵扣（每百万 tokens 积分：输入 / 输出 / 缓存命中）：GLM-5.4 6.5 折 104/364/26（原 8 折 128/448/32）；GLM-5.3-Flash 4 折 6.4/22.4/1.84（原 6.5 折）；Kimi K3.1 Pro 5.5 折 143/748/14.3（原 6.5 折）；Kimi K2.7 Code 8.5 折 110.5/459/22.1（原 8 折，折扣略收窄）。DeepSeek-V4-Pro 全天同价；官方积分规则已移除各档位 token 数预估及 DeepSeek-V4-Flash 原厂直供一行。Hy3（2026-12-30）、Kimi K2.7 Code（2027-01-07）计划下线。与 Hy Token Plan 共用 API Key。规则：https://cloud.tencent.com/document/product/1823/133811；活动：https://cloud.tencent.com/document/product/1823/140042",
+      "腾讯云通用 Token Plan 限时积分抵扣活动时间为 2026-12-21 12:00 至 2026-12-31 12:00 UTC+8，刊例价保持每月 ¥39、¥99、¥299 和 ¥599。活动期间每百万 Token 的输入、输出与缓存命中积分分别为：GLM-5.4 享 6.5 折为 104、364 和 26；GLM-5.3-Flash 享 4 折为 6.4、22.4 和 1.84；Kimi K3.1 Pro 享 5.5 折为 143、748 和 14.3；Kimi K2.7 Code 享 8.5 折为 110.5、459 和 22.1。DeepSeek-V4-Pro 全天统一费率。Hy3 将于 2026-12-30 下线，Kimi K2.7 Code 将于 2027-01-07 下线。本套餐与 Hy Token Plan 共用 API Key。抵扣规则见 https://cloud.tencent.com/document/product/1823/133811 ，限时活动见 https://cloud.tencent.com/document/product/1823/140042",
     models: [
       "Hy4",
       "Hy4 flash",
@@ -1415,7 +1415,7 @@ export const plans: Plan[] = [
     links: { official: "https://www.scnet.cn/ui/console/index.html#/llm/token-plan" },
     logo: { src: "/logos/scnet.png", alt: "超算互联网" },
     notice:
-      "年终活动至 2026 年 12 月 31 日（活动价 ¥27/¥106/¥278/¥821）；DeepSeek 系列低于 5 折；Auto（GLM-5.3-Flash）21:00–09:00 免费；须使用 sk-tp- 专属 Key（仅限交互式使用，用尽即停、不支持退订）。活动页：https://www.scnet.cn/home/subject/maas/index.html ；文档：https://www.scnet.cn/help/docs/mainsite/maas/plans/token-plan.html",
+      "超算互联网年终活动截至 2026-12-31，四档活动价分别为 ¥27、¥106、¥278 和 ¥821。DeepSeek 系列模型费率低于 5 折，Auto 路由下的 GLM-5.3-Flash 每日 21:00 至次日 09:00 UTC+8 免费调用。使用时须配置 sk-tp- 前缀专属 API Key，仅限交互式场景，额度用尽即停且不支持退订。活动页见 https://www.scnet.cn/home/subject/maas/index.html ，文档见 https://www.scnet.cn/help/docs/mainsite/maas/plans/token-plan.html",
     models: [
       "GLM-5.4",
       "GLM-5.3",
@@ -1696,7 +1696,7 @@ export const plans: Plan[] = [
     toolCount: 13,
     tags: ["双模式计费", "首购半价", "闲时2折", "取消7天限额"],
     notice:
-      "积分制+Token制双轨计费（支持灵活迁移）；限时取消 7 天限额与三层限流；DeepSeek-V4.1-Flash/V4-Pro-0813/GLM-5.3 每日 22:00–次日 8:00 闲时 2 折；双12/新客首购 5 折最低 ¥4.9 起（最高加赠 74% 积分），续费专享 6 折。",
+      "百度千帆 Token Plan 支持积分制与 Token 制双轨计费并可相互迁移，目前限时取消 7 天限额与三层限流。DeepSeek-V4.1-Flash、DeepSeek-V4-Pro-0813 与 GLM-5.3 在每日 22:00 至次日 08:00 UTC+8 闲时按 2 折计费。新客首购享 5 折最低 ¥4.9 起，最高加赠 74% 积分，续费享 6 折。",
   },
   {
     id: "moorethreads",
@@ -1857,7 +1857,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/opencode.svg", alt: "OpenCode" },
     notice:
-      "三档 Go $10 / Go Plus $40 / Go Teams $20/人；模型独立美元上限（5h 20% · 周 50% · 月 100%）；达限可用免费模型或 Extra Usage；Go/Plus 仅单人 Personal；Teams 每成员独立额度。",
+      "OpenCode Go 提供三档订阅，分别为 Go $10 每月、Go Plus $40 每月与 Go Teams $20 每人每月。各模型设独立美元额度上限，按 5 小时窗口 20%、每周 50% 与每月 100% 计算。达到限额后可继续使用免费模型或开启 Extra Usage 按量付费。Go 与 Go Plus 仅限个人单人使用，Go Teams 为每位成员提供独立额度。",
     models: [
       "Grok 4.7",
       "GLM-5.3-Flash",
@@ -1949,9 +1949,138 @@ export const plans: Plan[] = [
     tags: ["美元用量", "Go Plus", "Go Teams", "开源模型"],
   },
   {
-    id: "opendesign-go",
-    company: "OpenDesign",
+    id: "opendesign",
+    company: "源智未来",
     product: "OpenDesign Go",
+    category: "其他",
+    links: {
+      official:
+        "https://go.opendesign.cn/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_007_cn&ref=2826dc70a4fd4930a989e08c3920a586",
+      affiliate:
+        "https://go.opendesign.cn/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_007_cn&ref=2826dc70a4fd4930a989e08c3920a586",
+    },
+    logo: { src: "/logos/opendesign.svg", alt: "OpenDesign" },
+    notice:
+      "通过专属链接订阅赠送重置卡，邀请好友订阅双方各得 1 张重置卡。年终活动月付低至 4 折，年付方案不自动续费。开放平台接口地址为 https://api.opendesign.cn/v1",
+    models: [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash Eco",
+      "DeepSeek V4 Pro",
+      "DeepSeek V4 Flash",
+      "GLM-5.4",
+      "GLM-5.3 Flash",
+      "GLM-5.3 Flash-X",
+      "Kimi K2.7 Code",
+      "Kimi K3.1 Pro",
+      "Kimi K3",
+      "Hunyuan Hy4",
+      "Hunyuan Hy4 Flash",
+      "MiMo V2.6 Pro",
+      "MiMo V2.6 Flash",
+      "Qwen4 Max",
+      "MiniMax M3.1 Flash",
+      "MiniMax M4",
+      "Seedream 5.5",
+      "Seedream 5.0 Pro",
+      "Seedance 2.6",
+      "Seedance 2.5",
+      "MAGI-2",
+      "BytePlus Seed Speech 2.0",
+      "Tripo 3.0",
+    ],
+    tiers: [
+      {
+        name: "Free",
+        price: 0,
+        period: "月",
+        limit5h: "-",
+        limitMonth: "-",
+        isFirstMonthOnly: true,
+        notes:
+          "开源桌面端永久免费（Apache-2.0）；可接本地 Claude Code / Codex 等，或 BYOK 直连厂商 API，不走 OpenDesign 托管额度",
+      },
+      {
+        name: "Go",
+        price: 67,
+        firstMonthPrice: 47,
+        period: "月",
+        limit5h: "5 小时滚动",
+        limitWeek: "7 天滚动",
+        limitMonth: "合计最高 ¥1481",
+        requestEqMonth: 1_067_600,
+        notes:
+          "入门与原型：Coding Plan 额度最高 ¥1481/月（DeepSeek V4.1 Flash Eco 等）；24 款文本模型；10 路文本并发；共享工作区无限邀请成员",
+      },
+      {
+        name: "Go Plus",
+        price: 133,
+        firstMonthPrice: 93,
+        period: "月",
+        limit5h: "5 小时滚动",
+        limitWeek: "7 天滚动",
+        limitMonth: "合计最高 ¥2103",
+        requestEqMonth: 1_419_200,
+        notes:
+          "日常视觉与配图：Coding Plan 最高 ¥1970/月 + 会员赠送 ¥133/月；36 款国内备案模型（含 Seedream 5.5、Seedance 2.6 等）；20 路文本并发",
+      },
+      {
+        name: "Go Pro",
+        price: 667,
+        firstMonthPrice: 400,
+        period: "月",
+        limit5h: "5 小时滚动",
+        limitWeek: "7 天滚动",
+        limitMonth: "合计最高 ¥5244",
+        requestEqMonth: 693_200,
+        notes:
+          "高频创作：5 款旗舰 14 天无限用（普通队列）；Coding Plan 最高 ¥4444/月 + 赠送 ¥800/月；36 款模型含 1K 生图与视频；30 路文本并发",
+      },
+      {
+        name: "Go Max",
+        price: 1334,
+        firstMonthPrice: 667,
+        period: "月",
+        limit5h: "5 小时滚动",
+        limitWeek: "7 天滚动",
+        limitMonth: "合计最高 ¥9408",
+        requestEqMonth: 1_155_000,
+        notes:
+          "进阶商用：5 款旗舰 30 天无限用（快速队列，含 2K Seedream / 1080p·10s MAGI-2）；Coding Plan 最高 ¥7407/月 + 赠送 ¥2001/月；50 路文本并发",
+      },
+      {
+        name: "Go Ultra",
+        price: 3335,
+        firstMonthPrice: 1334,
+        period: "月",
+        limit5h: "5 小时滚动",
+        limitWeek: "7 天滚动",
+        limitMonth: "合计最高 ¥21143",
+        requestEqMonth: 2_569_000,
+        notes:
+          "旗舰顶配：5 款旗舰 90 天无限用（快速队列）；Coding Plan 最高 ¥16474/月 + 赠送 ¥4669/月；4K 多模态量产；60 路文本并发；另有 ¥2001 / ¥2668 额度档可选",
+      },
+    ],
+    billingUnit: "按量计费",
+    tools: [
+      "OpenDesign",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI",
+      "OpenCode",
+      "OpenClaw",
+      "Hermes Agent",
+      "Grok Build",
+      "cc-switch",
+      "DSH",
+    ],
+    toolCount: 11,
+    tags: ["送重置卡", "国内备案", "共享工作区", "BYOK", "年终特惠"],
+  },
+  {
+    id: "opendesign-intl",
+    company: "源智未来",
+    product: "OpenDesign Go（国际）",
     category: "其他",
     links: {
       official:
@@ -1961,7 +2090,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/opendesign.svg", alt: "OpenDesign" },
     notice:
-      "专属链接含 1 张重置卡；黑五活动：全档位首月 8 折（Go $8 / Plus $16 / Pro $80 / Max $160）；GLM-5.4、DeepSeek V4.1 Flash / Eco、Hunyuan 4 Flash 在 Pro/Max 享 7 天无限量（Max 含 GLM-5.4 优先队列）；Claude / GPT / HappyWan 在 Pro 9 折、Max 8 折；API 按量充值黑五加赠 $20–$750。",
+      "OpenDesign 国际站入口为 go.open-design.ai，通过专属链接订阅赠送 1 张重置卡。全档位首月享 8 折，Go 为 $8，Go Plus 为 $16，Go Pro 为 $80，Go Max 为 $160。国际站接口地址为 https://amr-link.open-design.ai/v1",
     models: [
       "MiniMax M4",
       "GLM-5.4",
@@ -2155,14 +2284,14 @@ export const plans: Plan[] = [
   {
     id: "ctyun-coding",
     company: "中国电信",
-    product: "星辰 TokenHub 编程 Token Plan",
+    product: "星辰 Token Plan",
     category: "其他",
     links: {
       official: "https://www.ctyun.cn/products/maas",
     },
     logo: { src: "/logos/chinatelecom.png", alt: "中国电信" },
     notice:
-      "积分版为新购唯一入口；按 Token 计量的老套餐仅限存量用户在有效期内续订。积分与模型兑换关系见 https://www.ctyun.cn/document/11061839/11092368 。须使用 cp_ 专属 APIKey，仅限交互式 AI 编程工具使用（禁止非交互批量调用）；购买后立即生效，不支持退订/自动续订，额度每月重置不结转。",
+      "中国电信星辰 Token Plan 新购仅开放积分版，原按 Token 计量的旧套餐仅供存量用户在有效期内续订。调用时须使用 cp_ 前缀专属 API Key，仅限交互式 AI 编程工具，禁止非交互批量调用。套餐购买后立即生效，不支持退订与自动续订，每月额度重置且不结转。积分与模型兑换关系见 https://www.ctyun.cn/document/11061839/11092368",
     models: [
       "DeepSeek V4 Pro",
       "DeepSeek V4 Flash 0731",
@@ -2249,7 +2378,7 @@ export const plans: Plan[] = [
     },
     logo: { src: "/logos/cursor.svg", alt: "Cursor" },
     notice:
-      "新购为 The X Subscription。自有模型（Grok/Composer）单一周额度池，与 Grok 应用/Bot 共享、每周重置；第三方不在任何档位含额，Premium 起按 API 刊例价从预付额度扣费，Plus/Free 不可用。旧档：Hobby→Free、Start→Plus、Pro→Premium、Pro+→Super、Ultra→Ultra、Teams Standard→Teams Premium 席位。老套餐仍可续费。https://cursor.com/docs/models-and-pricing",
+      "Cursor 新购统一使用 The X Subscription 体系，老套餐仍支持续费。自有模型 Grok 与 Composer 共用单一每周额度池，与 Grok 应用及机器人共享且每周重置。第三方模型在所有档位均不含免费额度，Free 与 Plus 档位不可调用，Premium 及以上档位按 API 刊例价从预付额度扣费。旧档位对应关系为 Hobby 对应 Free、Start 对应 Plus、Pro 对应 Premium、Pro+ 对应 Super、Ultra 对应 Ultra、Teams Standard 对应 Teams Premium 席位。官方定价文档见 https://cursor.com/docs/models-and-pricing",
     models: [
       "Auto",
       "Grok 4.7",

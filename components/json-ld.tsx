@@ -90,6 +90,8 @@ export function DatasetJsonLd({ totalPlans }: { totalPlans: number }) {
       "国内AI编程套餐",
       "Token Plan",
       "Agent Plan",
+      "OpenDesign Go",
+      "源智未来",
       "Claude Code替代",
     ],
   }
@@ -161,7 +163,12 @@ const PLAN_RETURN_POLICIES: Record<string, PlanReturnPolicy> = {
     days: 14,
     link: "https://opencode.ai/legal/refund-policy",
   },
-  "opendesign-go": {
+  opendesign: {
+    category: "MerchantReturnFiniteReturnWindow",
+    days: 2,
+    link: "https://open-design.ai/refund-policy/",
+  },
+  "opendesign-intl": {
     category: "MerchantReturnFiniteReturnWindow",
     days: 2,
     link: "https://open-design.ai/refund-policy/",
@@ -302,6 +309,8 @@ export function ItemListJsonLd({ plans }: { plans: Plan[] }) {
         position: idx + 1,
         item: {
           "@type": "Product",
+          sku: plan.id,
+          category: plan.category,
           name: `${plan.product} — ${plan.company}`,
           description: desc,
           ...(imageUrl ? { image: imageUrl } : {}),

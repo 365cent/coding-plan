@@ -1,5 +1,31 @@
 #!/usr/bin/env bash
-# Notify search engines via IndexNow after each commit.
-# The actual script is versioned at scripts/indexnow-submit.sh.
+# Notify search engines (IndexNow) and popular Agent2Agent (A2A) registries
+# after each commit. Versioned scripts live under scripts/.
+set -u
+
+if [ "${SKIP_POST_COMMIT_NOTIFY:-0}" = "1" ]; then
+  exit 0
+fi
+
 REPO_ROOT=$(git rev-parse --show-toplevel)
-bash "$REPO_ROOT/scripts/indexnow-submit.sh" || true
+
+run_notifications() {
+  local tmp_dir
+  tmp_dir=$(mktemp -d 2>/dev/null || mktemp -d -t postcommit)
+
+  (bash "$REPO_ROOT/scripts/indexnow-submit.sh" > "${tmp_dir}/indexnow.out" 2>&1 || true) &
+  (bash "$REPO_ROOT/scripts/agent2agent-notify.sh" > "${tmp_dir}/a2a.out" 2>&1 || true) &
+  wait
+
+  cat "${tmp_dir}/indexnow.out" "${tmp_dir}/a2a.out" 2>/dev/null || true
+  rm -rf "$tmp_dir"
+}
+
+if [ "${POST_COMMIT_ASYNC:-0}" = "1" ]; then
+  GIT_DIR=$(git rev-parse --git-dir 2>/dev/null || echo ".git")
+  mkdir -p "${GIT_DIR}/.notify-state"
+  run_notifications > "${GIT_DIR}/.notify-state/last.log" 2>&1 &
+  echo "Post-commit notifications running in background (${GIT_DIR}/.notify-state/last.log)."
+else
+  run_notifications || true
+fi

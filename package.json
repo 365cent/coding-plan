@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
+    "notify:indexnow": "bash scripts/indexnow-submit.sh --force",
+    "notify:a2a": "bash scripts/agent2agent-notify.sh --force",
+    "notify": "bash scripts/indexnow-submit.sh --force && bash scripts/agent2agent-notify.sh --force",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "dependencies": {

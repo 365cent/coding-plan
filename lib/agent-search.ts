@@ -139,6 +139,7 @@ const SYNONYM_GROUPS: readonly (readonly string[])[] = [
   ["scnet", "sugon", "中科曙光", "超算互联网"],
   ["infini", "无问芯穹"],
   ["ucloud", "compshare", "优刻得", "优云智算"],
+  ["opendesign", "open-design", "refly", "reflyai", "源智未来", "上海源智未来"],
   ["cheap", "cheapest", "budget", "affordable", "value", "cost", "price", "pricing", "便宜", "性价比", "划算", "价格", "首月"],
   ["promo", "discount", "offer", "trial", "优惠", "首月", "折扣", "新人"],
   ["ping", "latency", "speed", "endpoint", "endpoints", "url", "baseurl", "测速", "延迟", "接口", "地址"],
