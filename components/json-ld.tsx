@@ -90,8 +90,6 @@ export function DatasetJsonLd({ totalPlans }: { totalPlans: number }) {
       "国内AI编程套餐",
       "Token Plan",
       "Agent Plan",
-      "OpenDesign Go",
-      "源智未来",
       "Claude Code替代",
     ],
   }
